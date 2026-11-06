@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/reset_button.gd" id="1_button"]
+
+[sub_resource type="BoxShape3D" id="pedestal_shape"]
+size = Vector3(0.3, 1, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="pedestal_mat"]
+albedo_color = Color(0.25, 0.27, 0.3, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="pedestal_mesh"]
+material = SubResource("pedestal_mat")
+size = Vector3(0.3, 1, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="housing_mat"]
+albedo_color = Color(0.9, 0.75, 0.1, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="housing_mesh"]
+material = SubResource("housing_mat")
+top_radius = 0.09
+bottom_radius = 0.1
+height = 0.03
+
+[sub_resource type="StandardMaterial3D" id="cap_mat"]
+albedo_color = Color(0.85, 0.08, 0.06, 1)
+roughness = 0.35
+emission_enabled = true
+emission = Color(0.6, 0.02, 0.01, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="CylinderMesh" id="cap_mesh"]
+material = SubResource("cap_mat")
+top_radius = 0.06
+bottom_radius = 0.065
+height = 0.04
+
+[sub_resource type="BoxShape3D" id="press_shape"]
+size = Vector3(0.14, 0.06, 0.14)
+
+[node name="ResetButton" type="Node3D"]
+script = ExtResource("1_button")
+
+[node name="Pedestal" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("pedestal_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Pedestal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("pedestal_mesh")
+
+[node name="Housing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.015, 0)
+mesh = SubResource("housing_mesh")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.045, 0)
+mesh = SubResource("cap_mesh")
+
+[node name="PressArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0)
+collision_layer = 64
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PressArea"]
+shape = SubResource("press_shape")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+billboard = 1
+pixel_size = 0.002
+text = "PUSH TO RESET
+RAGDOLL"
+font_size = 40
+outline_size = 12

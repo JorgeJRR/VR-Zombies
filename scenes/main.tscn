@@ -1,0 +1,956 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/cloud_dome.gd" id="x_cloud_dome"]
+[ext_resource type="Script" path="res://scripts/sandbox_settings.gd" id="x_sandbox_settings"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/items/pistol.tscn" id="3_pistol"]
+[ext_resource type="PackedScene" path="res://scenes/items/revolver.tscn" id="4_revolver"]
+[ext_resource type="PackedScene" path="res://scenes/props/ragdoll.tscn" id="5_ragdoll"]
+[ext_resource type="PackedScene" path="res://scenes/props/reset_button.tscn" id="6_button"]
+[ext_resource type="Shader" path="res://materials/grid.gdshader" id="7_grid"]
+[ext_resource type="PackedScene" path="res://scenes/props/table.tscn" id="8_table"]
+[ext_resource type="PackedScene" path="res://scenes/props/ball.tscn" id="9_ball"]
+[ext_resource type="PackedScene" path="res://scenes/props/cube.tscn" id="10_cube"]
+[ext_resource type="PackedScene" path="res://scenes/props/can.tscn" id="11_can"]
+[ext_resource type="PackedScene" path="res://scenes/props/crate.tscn" id="12_crate"]
+[ext_resource type="PackedScene" path="res://scenes/items/western_revolver.tscn" id="13_western"]
+[ext_resource type="PackedScene" path="res://scenes/items/magazine.tscn" id="14_magazine"]
+[ext_resource type="PackedScene" path="res://scenes/items/cartridge.tscn" id="15_cartridge"]
+[ext_resource type="PackedScene" path="res://scenes/items/ammo_box.tscn" id="16_box"]
+[ext_resource type="PackedScene" path="res://scenes/items/bat.tscn" id="17_bat"]
+[ext_resource type="PackedScene" path="res://scenes/props/explosive_barrel.tscn" id="18_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/props/target.tscn" id="19_target"]
+[ext_resource type="PackedScene" path="res://scenes/props/popper.tscn" id="20_popper"]
+[ext_resource type="Script" path="res://scripts/shooting_range.gd" id="21_range"]
+[ext_resource type="Script" path="res://scripts/ammo_spawner.gd" id="22_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/items/rifle.tscn" id="23_rifle"]
+[ext_resource type="PackedScene" path="res://scenes/items/shotgun.tscn" id="24_shotgun"]
+[ext_resource type="PackedScene" path="res://scenes/items/sawed_off.tscn" id="25_sawed"]
+[ext_resource type="PackedScene" path="res://scenes/items/rifle_magazine.tscn" id="26_rmag"]
+[ext_resource type="PackedScene" path="res://scenes/items/rifle_ammo_box.tscn" id="27_rbox"]
+[ext_resource type="PackedScene" path="res://scenes/items/shell_box.tscn" id="28_sbox"]
+[ext_resource type="PackedScene" path="res://scenes/items/shell.tscn" id="29_shell"]
+[ext_resource type="PackedScene" path="res://scenes/survival_arena.tscn" id="30_arena"]
+[ext_resource type="PackedScene" path="res://scenes/props/stand_pad.tscn" id="31_pad"]
+[ext_resource type="PackedScene" path="res://scenes/items/bandolier.tscn" id="32_bandolier"]
+[ext_resource type="PackedScene" path="res://scenes/items/compact_pistol.tscn" id="x_compact_pistol"]
+[ext_resource type="PackedScene" path="res://scenes/items/machine_pistol.tscn" id="x_machine_pistol"]
+[ext_resource type="PackedScene" path="res://scenes/items/snub_revolver.tscn" id="x_snub_revolver"]
+[ext_resource type="PackedScene" path="res://scenes/items/magnum_revolver.tscn" id="x_magnum_revolver"]
+[ext_resource type="PackedScene" path="res://scenes/items/smg.tscn" id="x_smg"]
+[ext_resource type="PackedScene" path="res://scenes/items/battle_rifle.tscn" id="x_battle_rifle"]
+[ext_resource type="PackedScene" path="res://scenes/items/dmr.tscn" id="x_dmr"]
+[ext_resource type="PackedScene" path="res://scenes/items/sniper.tscn" id="x_sniper"]
+[ext_resource type="PackedScene" path="res://scenes/items/scout_bolt_rifle.tscn" id="x_scout_bolt"]
+[ext_resource type="PackedScene" path="res://scenes/items/hunting_rifle.tscn" id="x_hunting_rifle"]
+[ext_resource type="PackedScene" path="res://scenes/items/lever_repeater.tscn" id="x_lever_repeater"]
+[ext_resource type="PackedScene" path="res://scenes/items/flintlock.tscn" id="x_flintlock"]
+[ext_resource type="PackedScene" path="res://scenes/items/musket_ball.tscn" id="x_musket_ball"]
+[ext_resource type="PackedScene" path="res://scenes/items/lmg.tscn" id="x_lmg"]
+[ext_resource type="PackedScene" path="res://scenes/items/auto_shotgun.tscn" id="x_auto_shotgun"]
+[ext_resource type="PackedScene" path="res://scenes/items/double_barrel.tscn" id="x_double_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/items/riot_shotgun.tscn" id="x_riot_shotgun"]
+[ext_resource type="PackedScene" path="res://scenes/items/knife.tscn" id="x_knife"]
+[ext_resource type="PackedScene" path="res://scenes/items/machete.tscn" id="x_machete"]
+[ext_resource type="PackedScene" path="res://scenes/items/sledgehammer.tscn" id="x_sledgehammer"]
+[ext_resource type="PackedScene" path="res://scenes/items/grenade.tscn" id="x_grenade"]
+[ext_resource type="PackedScene" path="res://scenes/items/smg_magazine.tscn" id="x_smg_magazine"]
+[ext_resource type="PackedScene" path="res://scenes/items/battle_magazine.tscn" id="x_battle_magazine"]
+[ext_resource type="PackedScene" path="res://scenes/items/sniper_magazine.tscn" id="x_sniper_magazine"]
+[ext_resource type="PackedScene" path="res://scenes/items/ammo_box_762.tscn" id="x_ammo_box_762"]
+[ext_resource type="PackedScene" path="res://scenes/items/lmg_magazine.tscn" id="x_lmg_magazine"]
+[ext_resource type="PackedScene" path="res://scenes/items/shotgun_magazine.tscn" id="x_shotgun_magazine"]
+[ext_resource type="PackedScene" path="res://scenes/items/suppressor.tscn" id="x_suppressor"]
+[ext_resource type="PackedScene" path="res://scenes/items/silencer.tscn" id="x_silencer"]
+[ext_resource type="PackedScene" path="res://scenes/items/laser.tscn" id="x_laser"]
+[ext_resource type="PackedScene" path="res://scenes/items/flashlight.tscn" id="x_flashlight"]
+[ext_resource type="PackedScene" path="res://scenes/items/laser_light.tscn" id="x_laser_light"]
+[ext_resource type="PackedScene" path="res://scenes/items/red_dot.tscn" id="x_red_dot"]
+[ext_resource type="PackedScene" path="res://scenes/items/scope_4x.tscn" id="x_scope_4x"]
+[ext_resource type="PackedScene" path="res://scenes/items/scope_8x.tscn" id="x_scope_8x"]
+[ext_resource type="Script" path="res://scripts/secret_target.gd" id="x_secret_target"]
+[ext_resource type="PackedScene" path="res://scenes/sniper_range.tscn" id="x_sniper_range"]
+[ext_resource type="Script" path="res://scripts/city_mode.gd" id="x_city_mode"]
+[ext_resource type="Script" path="res://scripts/plank_mode.gd" id="x_plank_mode"]
+[ext_resource type="Script" path="res://scripts/marksman_range.gd" id="x_marksman"]
+[ext_resource type="Script" path="res://scripts/sandbox_extras.gd" id="x_extras"]
+[ext_resource type="Script" path="res://scripts/car_mode.gd" id="x_car_mode"]
+[ext_resource type="Script" path="res://scripts/bank_chase_mode.gd" id="x_bank_chase"]
+[ext_resource type="Script" path="res://scripts/fortress_defense.gd" id="x_fortress_defense"]
+[ext_resource type="Script" path="res://scripts/sandbox_reset.gd" id="x_sandbox_reset"]
+[ext_resource type="Script" path="res://scripts/flight_mode.gd" id="x_flight_mode"]
+[ext_resource type="Script" path="res://scripts/boxing_mode.gd" id="x_boxing_mode"]
+[ext_resource type="Script" path="res://scripts/swat_mode.gd" id="x_swat_mode"]
+[ext_resource type="Script" path="res://scripts/sandbox_architecture.gd" id="x_sandbox_architecture"]
+[ext_resource type="Script" path="res://scripts/lobby_music.gd" id="x_lobby_music"]
+[ext_resource type="Script" path="res://scripts/ragdoll_walkers.gd" id="x_ragdoll_walkers"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.3, 0.48, 0.78, 1)
+sky_horizon_color = Color(0.68, 0.74, 0.82, 1)
+ground_bottom_color = Color(0.2, 0.2, 0.22, 1)
+ground_horizon_color = Color(0.68, 0.74, 0.82, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+tonemap_mode = 2
+
+[sub_resource type="ShaderMaterial" id="floor_mat"]
+render_priority = 0
+shader = ExtResource("7_grid")
+shader_parameter/base_color = Color(0.3, 0.32, 0.36, 1)
+shader_parameter/line_color = Color(0.5, 0.53, 0.58, 1)
+shader_parameter/cell_size = 1.0
+shader_parameter/line_width = 1.5
+shader_parameter/roughness_value = 0.85
+
+[sub_resource type="ShaderMaterial" id="wall_mat"]
+render_priority = 0
+shader = ExtResource("7_grid")
+shader_parameter/base_color = Color(0.55, 0.57, 0.6, 1)
+shader_parameter/line_color = Color(0.68, 0.7, 0.73, 1)
+shader_parameter/cell_size = 1.0
+shader_parameter/line_width = 1.5
+shader_parameter/roughness_value = 0.85
+
+[sub_resource type="ShaderMaterial" id="platform_mat"]
+render_priority = 0
+shader = ExtResource("7_grid")
+shader_parameter/base_color = Color(0.2, 0.42, 0.55, 1)
+shader_parameter/line_color = Color(0.4, 0.65, 0.78, 1)
+shader_parameter/cell_size = 0.5
+shader_parameter/line_width = 1.5
+shader_parameter/roughness_value = 0.8
+
+[sub_resource type="StandardMaterial3D" id="line_mat"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.8, 0.1, 1)
+
+[sub_resource type="BoxShape3D" id="floor_shape"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxMesh" id="floor_mesh"]
+material = SubResource("floor_mat")
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="wall_ns_shape"]
+size = Vector3(40, 3, 0.5)
+
+[sub_resource type="BoxMesh" id="wall_ns_mesh"]
+material = SubResource("wall_mat")
+size = Vector3(40, 3, 0.5)
+
+[sub_resource type="BoxShape3D" id="wall_ew_shape"]
+size = Vector3(0.5, 3, 40)
+
+[sub_resource type="BoxMesh" id="wall_ew_mesh"]
+material = SubResource("wall_mat")
+size = Vector3(0.5, 3, 40)
+
+[sub_resource type="BoxShape3D" id="step1_shape"]
+size = Vector3(1.5, 0.3, 1.5)
+
+[sub_resource type="BoxMesh" id="step1_mesh"]
+material = SubResource("platform_mat")
+size = Vector3(1.5, 0.3, 1.5)
+
+[sub_resource type="BoxShape3D" id="step2_shape"]
+size = Vector3(1.5, 0.6, 1.5)
+
+[sub_resource type="BoxMesh" id="step2_mesh"]
+material = SubResource("platform_mat")
+size = Vector3(1.5, 0.6, 1.5)
+
+[sub_resource type="BoxShape3D" id="step3_shape"]
+size = Vector3(1.5, 0.9, 1.5)
+
+[sub_resource type="BoxMesh" id="step3_mesh"]
+material = SubResource("platform_mat")
+size = Vector3(1.5, 0.9, 1.5)
+
+[sub_resource type="BoxShape3D" id="shelf_shape"]
+size = Vector3(2, 1, 0.5)
+
+[sub_resource type="BoxMesh" id="shelf_mesh"]
+material = SubResource("wall_mat")
+size = Vector3(2, 1, 0.5)
+
+[sub_resource type="BoxShape3D" id="counter_shape"]
+size = Vector3(0.8, 0.9, 0.7)
+
+[sub_resource type="BoxMesh" id="counter_mesh"]
+material = SubResource("platform_mat")
+size = Vector3(0.8, 0.9, 0.7)
+
+[sub_resource type="BoxMesh" id="line_mesh"]
+material = SubResource("line_mat")
+size = Vector3(4, 0.005, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="secret_mat"]
+albedo_color = Color(0.35, 0.05, 0.05, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="secret_mesh"]
+material = SubResource("secret_mat")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.02
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="secret_shape"]
+height = 0.03
+radius = 0.07
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819, -0.44, 0.369, 0, 0.643, 0.766, -0.574, -0.627, 0.527, 0, 8, 0)
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 25.0
+
+[node name="CloudDome" type="MeshInstance3D" parent="."]
+script = ExtResource("x_cloud_dome")
+
+[node name="SandboxArchitecture" type="Node3D" parent="."]
+script = ExtResource("x_sandbox_architecture")
+
+[node name="LobbyMusic" type="Node" parent="."]
+script = ExtResource("x_lobby_music")
+
+[node name="RagdollWalkers" type="Node3D" parent="."]
+script = ExtResource("x_ragdoll_walkers")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="Level" type="Node3D" parent="."]
+
+[node name="SandboxSettings" type="Node3D" parent="."]
+position = Vector3(-19.66, 0, -10)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("x_sandbox_settings")
+
+[node name="Floor" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Floor"]
+shape = SubResource("floor_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/Floor"]
+mesh = SubResource("floor_mesh")
+
+[node name="WallNorth" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -20)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/WallNorth"]
+shape = SubResource("wall_ns_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/WallNorth"]
+mesh = SubResource("wall_ns_mesh")
+
+[node name="WallSouth" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 20)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/WallSouth"]
+shape = SubResource("wall_ns_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/WallSouth"]
+mesh = SubResource("wall_ns_mesh")
+
+[node name="WallEast" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/WallEast"]
+shape = SubResource("wall_ew_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/WallEast"]
+mesh = SubResource("wall_ew_mesh")
+
+[node name="WallWest" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/WallWest"]
+shape = SubResource("wall_ew_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/WallWest"]
+mesh = SubResource("wall_ew_mesh")
+
+[node name="JumpStep1" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.15, -3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/JumpStep1"]
+shape = SubResource("step1_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/JumpStep1"]
+mesh = SubResource("step1_mesh")
+
+[node name="JumpStep2" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.3, -3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/JumpStep2"]
+shape = SubResource("step2_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/JumpStep2"]
+mesh = SubResource("step2_mesh")
+
+[node name="JumpStep3" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.45, -3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/JumpStep3"]
+shape = SubResource("step3_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/JumpStep3"]
+mesh = SubResource("step3_mesh")
+
+[node name="CanShelf" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/CanShelf"]
+shape = SubResource("shelf_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/CanShelf"]
+mesh = SubResource("shelf_mesh")
+
+[node name="AmmoCounter" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.45, -1.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/AmmoCounter"]
+shape = SubResource("counter_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/AmmoCounter"]
+mesh = SubResource("counter_mesh")
+
+[node name="WeaponTable" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2)
+
+[node name="RevolverTable" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -1.2)
+
+[node name="PropTable" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -1.2)
+
+[node name="RangeBench" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -6)
+
+[node name="ShootingLine" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.003, -5.45)
+cast_shadow = 0
+mesh = SubResource("line_mesh")
+
+[node name="InfoSign" type="Label3D" parent="Level"]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, -3.2, 1.9, -3.2)
+pixel_size = 0.0025
+text = "VR SANDBOX
+
+Walk: swing your arms (one up, one down)
+Jump: raise both hands up fast
+Grab: grip   Throw: let go while moving
+Holster: let go of an item at your hip or chest
+Turn: right stick   Move: left stick
+
+Pistol & revolvers: see the signs on the tables
+Shooting range: to the right   Explosives: back left
+GAME MODES (Survival, Flight, City, Car...): door in the right wall
+ARMORY with lots more weapons and attachments: behind you"
+font_size = 40
+outline_size = 10
+width = 900.0
+
+[node name="PistolSign" type="Label3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.62)
+pixel_size = 0.0016
+text = "PISTOL
+Trigger: shoot
+B / Y: rack the slide (or pull the slide back with your other hand)
+A / X: drop the magazine
+Insert a magazine from below the grip
+Load a magazine by pushing rounds into its top"
+font_size = 32
+outline_size = 8
+
+[node name="RevolverSign" type="Label3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.5, -1.62)
+pixel_size = 0.0016
+text = "REVOLVERS
+Silver: A / X swings the cylinder out. Push rounds in one by one.
+  B / Y or swipe it to spin. Flick your wrist to close.
+  Point it up or pull the trigger to dump the shells.
+Western: B / Y cocks the hammer before every shot.
+  A / X opens the loading gate, B / Y turns the cylinder.
+Ammo box: trigger opens it, grab above it to take a round"
+font_size = 32
+outline_size = 8
+
+[node name="ExplosivesSign" type="Label3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.2, -9.2)
+billboard = 1
+pixel_size = 0.0025
+modulate = Color(1, 0.75, 0.3, 1)
+text = "EXPLOSIVE BARRELS
+Shoot from a distance!"
+font_size = 48
+outline_size = 10
+
+[node name="Items" type="Node3D" parent="."]
+
+[node name="Pistol" parent="Items" instance=ExtResource("3_pistol")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.4, 0.95, -1.2)
+
+[node name="Magazine1" parent="Items" instance=ExtResource("14_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.08, 0.92, -1.3)
+
+[node name="Magazine2" parent="Items" instance=ExtResource("14_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.05, 0.92, -1.3)
+rounds = 6
+
+[node name="Cartridge1" parent="Items" instance=ExtResource("15_cartridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.91, -1.0)
+
+[node name="Cartridge2" parent="Items" instance=ExtResource("15_cartridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.91, -1.0)
+
+[node name="Cartridge3" parent="Items" instance=ExtResource("15_cartridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.91, -1.0)
+
+[node name="Cartridge4" parent="Items" instance=ExtResource("15_cartridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.91, -1.0)
+
+[node name="Cartridge5" parent="Items" instance=ExtResource("15_cartridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.91, -1.0)
+
+[node name="Cartridge6" parent="Items" instance=ExtResource("15_cartridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.91, -1.0)
+
+[node name="Revolver" parent="Items" instance=ExtResource("4_revolver")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.85, 0.95, -1.25)
+
+[node name="WesternRevolver" parent="Items" instance=ExtResource("13_western")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 2.25, 0.95, -1.25)
+
+[node name="AmmoBox1" parent="Items" instance=ExtResource("16_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.62, 0.93, -1.37)
+
+[node name="AmmoBox2" parent="Items" instance=ExtResource("16_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.62, 0.93, -1.05)
+start_open = true
+
+[node name="Bat" parent="Items" instance=ExtResource("17_bat")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.8, 0.94, -1.47)
+
+[node name="Ball1" parent="Items" instance=ExtResource("9_ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.98, -1.2)
+
+[node name="Ball2" parent="Items" instance=ExtResource("9_ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 0.98, -1.0)
+
+[node name="Cube1" parent="Items" instance=ExtResource("10_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, 0.98, -1.2)
+
+[node name="Cube2" parent="Items" instance=ExtResource("10_cube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0.98, -1.0)
+
+[node name="Can1" parent="Items" instance=ExtResource("11_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 1.065, -7)
+
+[node name="Can2" parent="Items" instance=ExtResource("11_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45, 1.065, -7)
+
+[node name="Can3" parent="Items" instance=ExtResource("11_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 1.065, -7)
+
+[node name="Can4" parent="Items" instance=ExtResource("11_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.85, 1.065, -7)
+
+[node name="Can5" parent="Items" instance=ExtResource("11_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.55, 1.065, -7)
+
+[node name="Can6" parent="Items" instance=ExtResource("11_can")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 1.065, -7)
+
+[node name="ShelfCartridge1" parent="Items" instance=ExtResource("15_cartridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.01, -6.82)
+
+[node name="ShelfCartridge2" parent="Items" instance=ExtResource("15_cartridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 1.01, -6.82)
+
+[node name="ShelfCartridge3" parent="Items" instance=ExtResource("15_cartridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 1.01, -6.82)
+
+[node name="Crate1" parent="Items" instance=ExtResource("12_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.58, 0.2, -8)
+
+[node name="Crate2" parent="Items" instance=ExtResource("12_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.2, -8)
+
+[node name="Crate3" parent="Items" instance=ExtResource("12_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.42, 0.2, -8)
+
+[node name="Crate4" parent="Items" instance=ExtResource("12_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.79, 0.605, -8)
+
+[node name="Crate5" parent="Items" instance=ExtResource("12_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.21, 0.605, -8)
+
+[node name="Crate6" parent="Items" instance=ExtResource("12_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.01, -8)
+
+[node name="CrateMagazine" parent="Items" instance=ExtResource("14_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 4, 1.23, -8)
+
+[node name="StepAmmoBox" parent="Items" instance=ExtResource("16_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.93, -3)
+
+[node name="FloorMagazine" parent="Items" instance=ExtResource("14_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.8, 0.02, -4.6)
+rounds = 10
+
+[node name="RangePistol" parent="Items" instance=ExtResource("3_pistol")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 10.6, 0.95, -6)
+
+[node name="RangeMagazine" parent="Items" instance=ExtResource("14_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 11.0, 0.92, -6.1)
+
+[node name="RangeAmmoBox" parent="Items" instance=ExtResource("16_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0.93, -6)
+start_open = true
+
+[node name="Barrel1" parent="Items" instance=ExtResource("18_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.425, -10)
+
+[node name="Barrel2" parent="Items" instance=ExtResource("18_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.425, -10.5)
+
+[node name="Barrel3" parent="Items" instance=ExtResource("18_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0.425, -10.6)
+
+[node name="Barrel4" parent="Items" instance=ExtResource("18_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0.425, -11.2)
+
+[node name="LongGunTable" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -1.2)
+
+[node name="LongAmmoTable" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, -1.2)
+
+[node name="LongGunSign" type="Label3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 1.5, -1.62)
+pixel_size = 0.0016
+text = "RIFLE & SHOTGUNS
+Two hands: grab the handguard / pump with your other hand to aim steadier.
+Rifle: full auto. B / Y or pull the charging handle to rack. A / X drops the magazine.
+Pump shotgun: push shells into the port under the gun. Pump it with your
+  other hand (pull back, push forward) or press B / Y.
+Sawed-off: A / X breaks it open (empties pop out), push in two shells,
+  flick it up or press A / X to close. Trigger = one barrel, B / Y = both."
+font_size = 32
+outline_size = 8
+
+[node name="Rifle" parent="Items" instance=ExtResource("23_rifle")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -4.5, 0.93, -1.4)
+
+[node name="Shotgun" parent="Items" instance=ExtResource("24_shotgun")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -4.5, 0.93, -1.15)
+
+[node name="SawedOff" parent="Items" instance=ExtResource("25_sawed")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -4.65, 0.93, -0.95)
+
+[node name="RifleMag1" parent="Items" instance=ExtResource("26_rmag")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -6.6, 0.93, -1.35)
+
+[node name="RifleMag2" parent="Items" instance=ExtResource("26_rmag")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -6.43, 0.93, -1.35)
+rounds = 12
+
+[node name="RifleAmmoBox" parent="Items" instance=ExtResource("27_rbox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.08, 0.94, -1.35)
+
+[node name="ShellBox1" parent="Items" instance=ExtResource("28_sbox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.945, -1.35)
+
+[node name="ShellBox2" parent="Items" instance=ExtResource("28_sbox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0, 0.945, -1.0)
+start_open = true
+
+[node name="Shell1" parent="Items" instance=ExtResource("29_shell")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 0.915, -1.0)
+
+[node name="Shell2" parent="Items" instance=ExtResource("29_shell")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.62, 0.915, -1.0)
+
+[node name="Shell3" parent="Items" instance=ExtResource("29_shell")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.54, 0.915, -1.0)
+
+[node name="Shell4" parent="Items" instance=ExtResource("29_shell")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.46, 0.915, -1.0)
+
+[node name="StepRifleMag" parent="Items" instance=ExtResource("26_rmag")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 6.5, 0.63, -3)
+
+[node name="BarrelShellBox" parent="Items" instance=ExtResource("28_sbox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0.045, -9.3)
+
+[node name="RangeRifleMag" parent="Items" instance=ExtResource("26_rmag")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 11.0, 0.93, -5.95)
+
+[node name="Bandolier" parent="Items" instance=ExtResource("32_bandolier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.93, -0.93)
+
+[node name="SurvivalPad" parent="." instance=ExtResource("31_pad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.0, 0, -0.9)
+
+[node name="FlightPad" parent="." instance=ExtResource("31_pad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.0, 0, 4.9)
+hold_time = 3.0
+title = "CESSNA FLIGHT"
+
+[node name="SurvivalArena" parent="." instance=ExtResource("30_arena")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 0)
+
+[node name="ArmoryT1" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 5)
+
+[node name="ArmoryT2" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 5)
+
+[node name="ArmoryT3" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 5)
+
+[node name="ArmoryT4" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 5)
+
+[node name="ArmoryT5" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 5)
+
+[node name="ArmoryT6" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 5)
+
+[node name="ArmoryT7" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 7.5)
+
+[node name="ArmoryT8" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 7.5)
+
+[node name="ArmoryT9" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 7.5)
+
+[node name="ArmoryT10" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 7.5)
+
+[node name="ArmoryT11" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 10)
+
+[node name="ArmoryT12" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 10)
+
+[node name="ArmoryT13" parent="Level" instance=ExtResource("8_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 10)
+
+[node name="CompactPistol" parent="Items" instance=ExtResource("x_compact_pistol")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -7.5, 0.95, 4.9)
+
+[node name="MachinePistol" parent="Items" instance=ExtResource("x_machine_pistol")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -7.2, 0.95, 4.95)
+
+[node name="SnubRevolver" parent="Items" instance=ExtResource("x_snub_revolver")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -6.85, 0.95, 4.9)
+
+[node name="MagnumRevolver" parent="Items" instance=ExtResource("x_magnum_revolver")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -6.45, 0.95, 4.95)
+
+[node name="Smg" parent="Items" instance=ExtResource("x_smg")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -4.5, 0.93, 4.82)
+
+[node name="BattleRifle" parent="Items" instance=ExtResource("x_battle_rifle")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -4.4, 0.93, 5.17)
+
+[node name="Dmr" parent="Items" instance=ExtResource("x_dmr")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -1.9, 0.93, 4.82)
+
+[node name="Sniper" parent="Items" instance=ExtResource("x_sniper")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -1.85, 0.94, 5.17)
+
+[node name="ScoutBoltRifle" parent="Items" instance=ExtResource("x_scout_bolt")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 1.65, 0.94, 5.17)
+
+[node name="HuntingRifle" parent="Items" instance=ExtResource("x_hunting_rifle")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 0.5, 0.94, 10.17)
+
+[node name="LeverRepeater" parent="Items" instance=ExtResource("x_lever_repeater")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -2, 0.94, 10.17)
+
+[node name="Flintlock" parent="Items" instance=ExtResource("x_flintlock")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -4.5, 0.94, 10.17)
+
+[node name="MusketBall1" parent="Items" instance=ExtResource("x_musket_ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.15, 0.97, 10.52)
+
+[node name="MusketBall2" parent="Items" instance=ExtResource("x_musket_ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, 0.97, 10.52)
+
+[node name="MusketBall3" parent="Items" instance=ExtResource("x_musket_ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55, 0.97, 10.52)
+
+[node name="RepeaterAmmoBox" parent="Items" instance=ExtResource("27_rbox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 0.97, 10.65)
+
+[node name="HuntingAmmoBox" parent="Items" instance=ExtResource("x_ammo_box_762")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.97, 10.65)
+
+[node name="Lmg" parent="Items" instance=ExtResource("x_lmg")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 0.55, 0.96, 4.85)
+
+[node name="AutoShotgun" parent="Items" instance=ExtResource("x_auto_shotgun")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 0.5, 0.93, 5.17)
+
+[node name="DoubleBarrel" parent="Items" instance=ExtResource("x_double_barrel")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 3.05, 0.93, 4.85)
+
+[node name="RiotShotgun" parent="Items" instance=ExtResource("x_riot_shotgun")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 3.0, 0.93, 5.17)
+
+[node name="Knife" parent="Items" instance=ExtResource("x_knife")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 5.0, 0.92, 4.85)
+
+[node name="Machete" parent="Items" instance=ExtResource("x_machete")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 5.3, 0.92, 4.9)
+
+[node name="Sledgehammer" parent="Items" instance=ExtResource("x_sledgehammer")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 5.55, 0.95, 5.22)
+
+[node name="Grenade1" parent="Items" instance=ExtResource("x_grenade")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0.95, 4.8)
+
+[node name="Grenade2" parent="Items" instance=ExtResource("x_grenade")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0.95, 4.95)
+
+[node name="Grenade3" parent="Items" instance=ExtResource("x_grenade")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 0.95, 4.98)
+
+[node name="SmgMag1" parent="Items" instance=ExtResource("x_smg_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -4.95, 0.93, 7.45)
+
+[node name="SmgMag2" parent="Items" instance=ExtResource("x_smg_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -4.75, 0.93, 7.45)
+
+[node name="BattleMag1" parent="Items" instance=ExtResource("x_battle_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -4.45, 0.93, 7.45)
+
+[node name="BattleMag2" parent="Items" instance=ExtResource("x_battle_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -4.2, 0.93, 7.45)
+
+[node name="SniperMag1" parent="Items" instance=ExtResource("x_sniper_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -2.45, 0.93, 7.45)
+
+[node name="SniperMag2" parent="Items" instance=ExtResource("x_sniper_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -2.25, 0.93, 7.45)
+
+[node name="AmmoBox762" parent="Items" instance=ExtResource("x_ammo_box_762")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.95, 7.5)
+
+[node name="LmgBox" parent="Items" instance=ExtResource("x_lmg_magazine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.97, 7.5)
+
+[node name="ShotgunMag1" parent="Items" instance=ExtResource("x_shotgun_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.45, 0.93, 7.45)
+
+[node name="ShotgunMag2" parent="Items" instance=ExtResource("x_shotgun_magazine")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.65, 0.93, 7.45)
+
+[node name="Suppressor" parent="Items" instance=ExtResource("x_suppressor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.93, 7.45)
+
+[node name="Silencer" parent="Items" instance=ExtResource("x_silencer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.93, 7.7)
+
+[node name="Laser" parent="Items" instance=ExtResource("x_laser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.93, 7.4)
+
+[node name="Flashlight" parent="Items" instance=ExtResource("x_flashlight")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.93, 7.65)
+
+[node name="LaserLight" parent="Items" instance=ExtResource("x_laser_light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0.93, 7.5)
+
+[node name="RedDot" parent="Items" instance=ExtResource("x_red_dot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 0.91, 7.35)
+
+[node name="Scope4x" parent="Items" instance=ExtResource("x_scope_4x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 0.91, 7.65)
+
+[node name="Scope8x" parent="Items" instance=ExtResource("x_scope_8x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.62, 0.91, 7.55)
+
+[node name="ArmorySign" type="Label3D" parent="Level"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1, 2.0, 4.3)
+pixel_size = 0.0025
+text = "ARMORY
+Front rows: weapons, including the Scout and hunting bolt-action rifles
+Back rows: ammo and attachments. New: lever repeater and muzzle-loading flintlock.
+Attachments: hold one against the gun's muzzle, top rail or side rail to clip it on.
+Grab it again to take it off."
+font_size = 40
+outline_size = 10
+
+[node name="NewRifleSign" type="Label3D" parent="Level"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.0, 1.8, 8.6)
+pixel_size = 0.0018
+text = "NEW RIFLES
+Lever repeater: load 5.56 through the top port. Fire, then B / Y to cycle.
+Hunting rifle: load 7.62, B / Y to chamber, then work the bolt after shots.
+Flintlock: push a musket ball into the muzzle, B / Y to cock, then fire."
+font_size = 30
+outline_size = 8
+
+[node name="SecretTarget" type="StaticBody3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 2.85, -19.72)
+script = ExtResource("x_secret_target")
+pad_path = NodePath("../../SecretPad")
+
+[node name="Shape" type="CollisionShape3D" parent="Level/SecretTarget"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+shape = SubResource("secret_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/SecretTarget"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("secret_mesh")
+
+[node name="SecretPad" parent="." instance=ExtResource("31_pad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, -18.2)
+hold_time = 3.0
+title = "SECRET: SNIPER MODE"
+start_hidden = true
+
+[node name="SniperRange" parent="." instance=ExtResource("x_sniper_range")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -400, 0, 0)
+
+[node name="CityMode" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 700)
+script = ExtResource("x_city_mode")
+
+[node name="PlankMode" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -700)
+script = ExtResource("x_plank_mode")
+
+[node name="MarksmanRange" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700, 0, 0)
+script = ExtResource("x_marksman")
+
+[node name="SandboxExtras" type="Node3D" parent="."]
+script = ExtResource("x_extras")
+
+[node name="CarMode" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2600, 0, 2600)
+script = ExtResource("x_car_mode")
+
+[node name="BankChaseMode" type="Node3D" parent="."]
+script = ExtResource("x_bank_chase")
+
+[node name="FortressDefense" type="Node3D" parent="."]
+script = ExtResource("x_fortress_defense")
+
+[node name="FlightMode" type="Node3D" parent="."]
+position = Vector3(0, 0, 4200)
+script = ExtResource("x_flight_mode")
+
+[node name="BoxingMode" type="Node3D" parent="."]
+script = ExtResource("x_boxing_mode")
+
+[node name="SwatMode" type="Node3D" parent="."]
+script = ExtResource("x_swat_mode")
+
+[node name="SandboxReset" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, -3.8)
+script = ExtResource("x_sandbox_reset")
+
+[node name="AmmoSpawner" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -1.2)
+script = ExtResource("22_spawner")
+items = Array[PackedScene]([ExtResource("14_magazine"), ExtResource("16_box"), ExtResource("26_rmag"), ExtResource("28_sbox"), ExtResource("27_rbox")])
+
+[node name="Spot1" type="Marker3D" parent="AmmoSpawner"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.25, 1.0, -0.15)
+
+[node name="Spot2" type="Marker3D" parent="AmmoSpawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.0, -0.15)
+
+[node name="Spot3" type="Marker3D" parent="AmmoSpawner"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.25, 1.0, -0.15)
+
+[node name="Spot4" type="Marker3D" parent="AmmoSpawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 1.0, 0.15)
+
+[node name="Spot5" type="Marker3D" parent="AmmoSpawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 1.0, 0.15)
+
+[node name="AmmoButton" parent="." instance=ExtResource("6_button")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -0.45)
+label_text = "SPAWN
+AMMO"
+
+[node name="Ragdoll" parent="." instance=ExtResource("5_ragdoll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+
+[node name="Ragdoll2" parent="." instance=ExtResource("5_ragdoll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -12.5)
+
+[node name="ResetButton" parent="." instance=ExtResource("6_button")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -3.8)
+label_text = "RESET
+RAGDOLLS"
+
+[node name="ShootingRange" type="Node3D" parent="."]
+script = ExtResource("21_range")
+
+[node name="Target1" parent="ShootingRange" instance=ExtResource("19_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 1.4, -13)
+
+[node name="Target2" parent="ShootingRange" instance=ExtResource("19_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 1.4, -15)
+
+[node name="Target3" parent="ShootingRange" instance=ExtResource("19_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 1.4, -17.5)
+
+[node name="Popper1" parent="ShootingRange" instance=ExtResource("20_popper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -10)
+
+[node name="Popper2" parent="ShootingRange" instance=ExtResource("20_popper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.25, 0, -10)
+
+[node name="Popper3" parent="ShootingRange" instance=ExtResource("20_popper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -10)
+
+[node name="Popper4" parent="ShootingRange" instance=ExtResource("20_popper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 0, -10)
+
+[node name="Popper5" parent="ShootingRange" instance=ExtResource("20_popper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -10)
+
+[node name="Scoreboard" type="Label3D" parent="ShootingRange"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.7, -9.5)
+pixel_size = 0.004
+text = "SHOOTING RANGE"
+font_size = 56
+outline_size = 12
+
+[node name="RangeButton" parent="." instance=ExtResource("6_button")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0, -5.4)
+label_text = "RESET
+RANGE"
+
+[connection signal="pressed" from="ResetButton" to="Ragdoll" method="reset"]
+[connection signal="pressed" from="ResetButton" to="Ragdoll2" method="reset"]
+[connection signal="pressed" from="AmmoButton" to="AmmoSpawner" method="spawn"]
+[connection signal="pressed" from="RangeButton" to="ShootingRange" method="reset"]
+[connection signal="activated" from="SurvivalPad" to="SurvivalArena" method="enter_from_pad"]
+[connection signal="activated" from="FlightPad" to="FlightMode" method="enter_from_pad"]
+[connection signal="activated" from="SecretPad" to="SniperRange" method="enter_from_pad"]

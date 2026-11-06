@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxShape3D" id="top_shape"]
+size = Vector3(1.4, 0.06, 0.7)
+
+[sub_resource type="BoxShape3D" id="leg_shape"]
+size = Vector3(0.06, 0.84, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.55, 0.38, 0.22, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="top_mesh"]
+material = SubResource("wood")
+size = Vector3(1.4, 0.06, 0.7)
+
+[sub_resource type="BoxMesh" id="leg_mesh"]
+material = SubResource("wood")
+size = Vector3(0.06, 0.84, 0.06)
+
+[node name="Table" type="StaticBody3D"]
+
+[node name="TopShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0)
+shape = SubResource("top_shape")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0)
+mesh = SubResource("top_mesh")
+
+[node name="LegShape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0.42, -0.29)
+shape = SubResource("leg_shape")
+
+[node name="LegShape2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.42, -0.29)
+shape = SubResource("leg_shape")
+
+[node name="LegShape3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0.42, 0.29)
+shape = SubResource("leg_shape")
+
+[node name="LegShape4" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.42, 0.29)
+shape = SubResource("leg_shape")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0.42, -0.29)
+mesh = SubResource("leg_mesh")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.42, -0.29)
+mesh = SubResource("leg_mesh")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0.42, 0.29)
+mesh = SubResource("leg_mesh")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.42, 0.29)
+mesh = SubResource("leg_mesh")

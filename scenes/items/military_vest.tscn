@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/military_vest.gd" id="1_vest"]
+
+[sub_resource type="PhysicsMaterial" id="phys"]
+friction = 0.9
+bounce = 0.0
+
+[node name="MilitaryVest" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 13
+mass = 4.0
+physics_material_override = SubResource("phys")
+script = ExtResource("1_vest")

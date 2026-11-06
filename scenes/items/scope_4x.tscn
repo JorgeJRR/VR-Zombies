@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/attachment.gd" id="1_vawns"]
+[ext_resource type="Script" path="res://scripts/scope_sight.gd" id="2_jur6r"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sdr81"]
+friction = 0.8
+bounce = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qr8s5"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+metallic = 0.5
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_du30i"]
+material = SubResource("StandardMaterial3D_qr8s5")
+size = Vector3(0.012, 0.03, 0.016)
+
+[sub_resource type="BoxMesh" id="BoxMesh_npv1u"]
+material = SubResource("StandardMaterial3D_qr8s5")
+size = Vector3(0.012, 0.03, 0.016)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_244ui"]
+material = SubResource("StandardMaterial3D_qr8s5")
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.26
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ajlp6"]
+material = SubResource("StandardMaterial3D_qr8s5")
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.0572
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gqmsv"]
+material = SubResource("StandardMaterial3D_qr8s5")
+top_radius = 0.0208
+bottom_radius = 0.0208
+height = 0.0468
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_iebqa"]
+material = SubResource("StandardMaterial3D_qr8s5")
+top_radius = 0.0096
+bottom_radius = 0.0096
+height = 0.025
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pr6db"]
+size = Vector3(0.048, 0.0676, 0.338)
+
+[node name="Scope4x" type="RigidBody3D" unique_id=30502306]
+collision_layer = 4
+collision_mask = 13
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_sdr81")
+continuous_cd = true
+script = ExtResource("1_vawns")
+kind = 6
+slot = "top"
+
+[node name="Model" type="Node3D" parent="." unique_id=1147223094]
+
+[node name="RingFront" type="MeshInstance3D" parent="Model" unique_id=1791391542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -0.065)
+mesh = SubResource("BoxMesh_du30i")
+
+[node name="RingRear" type="MeshInstance3D" parent="Model" unique_id=1186856484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.052)
+mesh = SubResource("BoxMesh_npv1u")
+
+[node name="Tube" type="MeshInstance3D" parent="Model" unique_id=2019360053]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.042, 0)
+mesh = SubResource("CylinderMesh_244ui")
+
+[node name="Objective" type="MeshInstance3D" parent="Model" unique_id=1074511177]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.042, -0.156)
+mesh = SubResource("CylinderMesh_ajlp6")
+
+[node name="Eyepiece" type="MeshInstance3D" parent="Model" unique_id=1088729902]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.042, 0.1508)
+mesh = SubResource("CylinderMesh_gqmsv")
+
+[node name="Turret" type="MeshInstance3D" parent="Model" unique_id=1773977038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.068, 0)
+mesh = SubResource("CylinderMesh_iebqa")
+
+[node name="Scope" type="Node3D" parent="." unique_id=1954814919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.042, 0.1752)
+script = ExtResource("2_jur6r")
+zoom_fov = 12.0
+lens_size = 0.0352
+
+[node name="GripPoint" type="Marker3D" parent="." unique_id=401453876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.042, 0)
+
+[node name="Shape3" type="CollisionShape3D" parent="." unique_id=551584238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.029, 0)
+shape = SubResource("BoxShape3D_pr6db")

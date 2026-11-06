@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/explosive_barrel.gd" id="1_barrel"]
+
+[sub_resource type="CylinderShape3D" id="shape"]
+height = 0.85
+radius = 0.28
+
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(0.75, 0.1, 0.07, 1)
+metallic = 0.4
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="band"]
+albedo_color = Color(0.15, 0.15, 0.15, 1)
+metallic = 0.6
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="hazard"]
+albedo_color = Color(0.95, 0.8, 0.1, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="barrel_mesh"]
+material = SubResource("red")
+top_radius = 0.28
+bottom_radius = 0.28
+height = 0.85
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="band_mesh"]
+material = SubResource("band")
+top_radius = 0.287
+bottom_radius = 0.287
+height = 0.035
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="hazard_mesh"]
+material = SubResource("hazard")
+top_radius = 0.284
+bottom_radius = 0.284
+height = 0.12
+radial_segments = 20
+rings = 1
+
+[node name="ExplosiveBarrel" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 13
+mass = 15.0
+script = ExtResource("1_barrel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("barrel_mesh")
+
+[node name="BandTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+mesh = SubResource("band_mesh")
+
+[node name="BandBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("band_mesh")
+
+[node name="Hazard" type="MeshInstance3D" parent="."]
+mesh = SubResource("hazard_mesh")

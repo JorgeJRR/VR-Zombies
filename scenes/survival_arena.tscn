@@ -1,0 +1,755 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/survival.gd" id="1_survival"]
+[ext_resource type="Shader" path="res://materials/grid.gdshader" id="2_grid"]
+[ext_resource type="Script" path="res://scripts/shop.gd" id="3_shop"]
+[ext_resource type="PackedScene" path="res://scenes/props/table.tscn" id="4_table"]
+[ext_resource type="PackedScene" path="res://scenes/props/reset_button.tscn" id="5_button"]
+[ext_resource type="PackedScene" path="res://scenes/props/stand_pad.tscn" id="6_pad"]
+
+[sub_resource type="NavigationMesh" id="navmesh"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+agent_height = 2.0
+agent_radius = 0.5
+agent_max_climb = 0.25
+
+[sub_resource type="ShaderMaterial" id="asphalt"]
+render_priority = 0
+shader = ExtResource("2_grid")
+shader_parameter/base_color = Color(0.17, 0.17, 0.19, 1)
+shader_parameter/line_color = Color(0.24, 0.24, 0.26, 1)
+shader_parameter/cell_size = 2.0
+shader_parameter/line_width = 1.2
+shader_parameter/roughness_value = 0.9
+
+[sub_resource type="ShaderMaterial" id="brick"]
+render_priority = 0
+shader = ExtResource("2_grid")
+shader_parameter/base_color = Color(0.45, 0.27, 0.21, 1)
+shader_parameter/line_color = Color(0.32, 0.19, 0.15, 1)
+shader_parameter/cell_size = 0.5
+shader_parameter/line_width = 1.2
+shader_parameter/roughness_value = 0.9
+
+[sub_resource type="ShaderMaterial" id="brick2"]
+render_priority = 0
+shader = ExtResource("2_grid")
+shader_parameter/base_color = Color(0.4, 0.36, 0.3, 1)
+shader_parameter/line_color = Color(0.3, 0.27, 0.22, 1)
+shader_parameter/cell_size = 0.5
+shader_parameter/line_width = 1.2
+shader_parameter/roughness_value = 0.9
+
+[sub_resource type="ShaderMaterial" id="concrete"]
+render_priority = 0
+shader = ExtResource("2_grid")
+shader_parameter/base_color = Color(0.5, 0.5, 0.52, 1)
+shader_parameter/line_color = Color(0.42, 0.42, 0.44, 1)
+shader_parameter/cell_size = 1.0
+shader_parameter/line_width = 1.2
+shader_parameter/roughness_value = 0.9
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.55, 0.4, 0.24, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="sandbag"]
+albedo_color = Color(0.55, 0.5, 0.36, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="dumpster"]
+albedo_color = Color(0.15, 0.32, 0.2, 1)
+metallic = 0.4
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="yard_mat"]
+albedo_color = Color(0.22, 0.28, 0.24, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="yard_mesh"]
+material = SubResource("yard_mat")
+size = Vector3(11, 0.01, 10.5)
+
+[sub_resource type="BoxShape3D" id="barrier_shape"]
+size = Vector3(10, 4, 0.3)
+
+[sub_resource type="BoxShape3D" id="counter_shape"]
+size = Vector3(3.0, 0.95, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="counter_mat"]
+albedo_color = Color(0.25, 0.27, 0.3, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="counter_mesh"]
+material = SubResource("counter_mat")
+size = Vector3(3.0, 0.95, 1.0)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(26, 1, 82)
+
+[sub_resource type="BoxMesh" id="m1"]
+material = SubResource("asphalt")
+size = Vector3(26, 1, 82)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(12, 6, 0.5)
+
+[sub_resource type="BoxMesh" id="m2"]
+material = SubResource("brick")
+size = Vector3(12, 6, 0.5)
+
+[sub_resource type="BoxShape3D" id="s3"]
+size = Vector3(7, 8, 33.5)
+
+[sub_resource type="BoxMesh" id="m3"]
+material = SubResource("brick")
+size = Vector3(7, 8, 33.5)
+
+[sub_resource type="BoxShape3D" id="s4"]
+size = Vector3(7, 8, 37)
+
+[sub_resource type="BoxMesh" id="m4"]
+material = SubResource("brick")
+size = Vector3(7, 8, 37)
+
+[sub_resource type="BoxShape3D" id="s5"]
+size = Vector3(7, 8, 33.5)
+
+[sub_resource type="BoxMesh" id="m5"]
+material = SubResource("brick2")
+size = Vector3(7, 8, 33.5)
+
+[sub_resource type="BoxShape3D" id="s6"]
+size = Vector3(7, 8, 37)
+
+[sub_resource type="BoxMesh" id="m6"]
+material = SubResource("brick2")
+size = Vector3(7, 8, 37)
+
+[sub_resource type="BoxShape3D" id="s7"]
+size = Vector3(0.5, 8, 6)
+
+[sub_resource type="BoxMesh" id="m7"]
+material = SubResource("brick")
+size = Vector3(0.5, 8, 6)
+
+[sub_resource type="BoxShape3D" id="s8"]
+size = Vector3(0.5, 8, 6)
+
+[sub_resource type="BoxMesh" id="m8"]
+material = SubResource("brick2")
+size = Vector3(0.5, 8, 6)
+
+[sub_resource type="BoxShape3D" id="s9"]
+size = Vector3(25, 8, 0.5)
+
+[sub_resource type="BoxMesh" id="m9"]
+material = SubResource("brick")
+size = Vector3(25, 8, 0.5)
+
+[sub_resource type="BoxShape3D" id="s10"]
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxMesh" id="m10"]
+material = SubResource("concrete")
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxShape3D" id="s11"]
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxMesh" id="m11"]
+material = SubResource("concrete")
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxShape3D" id="s12"]
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxMesh" id="m12"]
+material = SubResource("concrete")
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxShape3D" id="s13"]
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxMesh" id="m13"]
+material = SubResource("concrete")
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxShape3D" id="s14"]
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxMesh" id="m14"]
+material = SubResource("concrete")
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxShape3D" id="s15"]
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxMesh" id="m15"]
+material = SubResource("concrete")
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxShape3D" id="s16"]
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxMesh" id="m16"]
+material = SubResource("concrete")
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxShape3D" id="s17"]
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxMesh" id="m17"]
+material = SubResource("concrete")
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxShape3D" id="s18"]
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxMesh" id="m18"]
+material = SubResource("concrete")
+size = Vector3(1.2, 8, 1)
+
+[sub_resource type="BoxShape3D" id="s19"]
+size = Vector3(1.2, 2, 1.2)
+
+[sub_resource type="BoxMesh" id="m19"]
+material = SubResource("wood")
+size = Vector3(1.2, 2, 1.2)
+
+[sub_resource type="BoxShape3D" id="s20"]
+size = Vector3(1.2, 2, 1.2)
+
+[sub_resource type="BoxMesh" id="m20"]
+material = SubResource("wood")
+size = Vector3(1.2, 2, 1.2)
+
+[sub_resource type="BoxShape3D" id="s21"]
+size = Vector3(1.2, 2, 1.2)
+
+[sub_resource type="BoxMesh" id="m21"]
+material = SubResource("wood")
+size = Vector3(1.2, 2, 1.2)
+
+[sub_resource type="BoxShape3D" id="s22"]
+size = Vector3(3.6, 1, 0.6)
+
+[sub_resource type="BoxMesh" id="m22"]
+material = SubResource("sandbag")
+size = Vector3(3.6, 1, 0.6)
+
+[sub_resource type="BoxShape3D" id="s23"]
+size = Vector3(3.6, 1, 0.6)
+
+[sub_resource type="BoxMesh" id="m23"]
+material = SubResource("sandbag")
+size = Vector3(3.6, 1, 0.6)
+
+[sub_resource type="BoxShape3D" id="s24"]
+size = Vector3(2.5, 1, 0.6)
+
+[sub_resource type="BoxMesh" id="m24"]
+material = SubResource("sandbag")
+size = Vector3(2.5, 1, 0.6)
+
+[sub_resource type="BoxShape3D" id="s25"]
+size = Vector3(2.5, 1, 0.6)
+
+[sub_resource type="BoxMesh" id="m25"]
+material = SubResource("sandbag")
+size = Vector3(2.5, 1, 0.6)
+
+[sub_resource type="BoxShape3D" id="s26"]
+size = Vector3(1.8, 1.3, 1)
+
+[sub_resource type="BoxMesh" id="m26"]
+material = SubResource("dumpster")
+size = Vector3(1.8, 1.3, 1)
+
+[sub_resource type="BoxShape3D" id="s27"]
+size = Vector3(1, 1.3, 1.8)
+
+[sub_resource type="BoxMesh" id="m27"]
+material = SubResource("dumpster")
+size = Vector3(1, 1.3, 1.8)
+
+[node name="SurvivalArena" type="Node3D"]
+script = ExtResource("1_survival")
+
+[node name="Navigation" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("navmesh")
+
+[node name="Ground" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -36)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Ground"]
+shape = SubResource("s1")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Ground"]
+mesh = SubResource("m1")
+
+[node name="BackWall" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 1.25)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/BackWall"]
+shape = SubResource("s2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/BackWall"]
+mesh = SubResource("m2")
+
+[node name="BuildingL1" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 4, -15.25)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/BuildingL1"]
+shape = SubResource("s3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/BuildingL1"]
+mesh = SubResource("m3")
+
+[node name="BuildingL2" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 4, -56.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/BuildingL2"]
+shape = SubResource("s4")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/BuildingL2"]
+mesh = SubResource("m4")
+
+[node name="BuildingR1" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 4, -15.25)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/BuildingR1"]
+shape = SubResource("s5")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/BuildingR1"]
+mesh = SubResource("m5")
+
+[node name="BuildingR2" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 4, -56.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/BuildingR2"]
+shape = SubResource("s6")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/BuildingR2"]
+mesh = SubResource("m6")
+
+[node name="CrossEndL" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.25, 4, -35)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/CrossEndL"]
+shape = SubResource("s7")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/CrossEndL"]
+mesh = SubResource("m7")
+
+[node name="CrossEndR" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.25, 4, -35)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/CrossEndR"]
+shape = SubResource("s8")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/CrossEndR"]
+mesh = SubResource("m8")
+
+[node name="FarWall" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -75.25)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/FarWall"]
+shape = SubResource("s9")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/FarWall"]
+mesh = SubResource("m9")
+
+[node name="PillarL1" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 4, -16)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/PillarL1"]
+shape = SubResource("s10")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PillarL1"]
+mesh = SubResource("m10")
+
+[node name="PillarL2" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 4, -26)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/PillarL2"]
+shape = SubResource("s11")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PillarL2"]
+mesh = SubResource("m11")
+
+[node name="PillarL3" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 4, -46)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/PillarL3"]
+shape = SubResource("s12")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PillarL3"]
+mesh = SubResource("m12")
+
+[node name="PillarL4" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 4, -58)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/PillarL4"]
+shape = SubResource("s13")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PillarL4"]
+mesh = SubResource("m13")
+
+[node name="PillarL5" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 4, -66)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/PillarL5"]
+shape = SubResource("s14")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PillarL5"]
+mesh = SubResource("m14")
+
+[node name="PillarR1" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 4, -20)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/PillarR1"]
+shape = SubResource("s15")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PillarR1"]
+mesh = SubResource("m15")
+
+[node name="PillarR2" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 4, -44)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/PillarR2"]
+shape = SubResource("s16")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PillarR2"]
+mesh = SubResource("m16")
+
+[node name="PillarR3" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 4, -52)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/PillarR3"]
+shape = SubResource("s17")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PillarR3"]
+mesh = SubResource("m17")
+
+[node name="PillarR4" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 4, -62)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/PillarR4"]
+shape = SubResource("s18")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/PillarR4"]
+mesh = SubResource("m18")
+
+[node name="Crates1" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1, -30)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Crates1"]
+shape = SubResource("s19")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Crates1"]
+mesh = SubResource("m19")
+
+[node name="Crates2" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, -50)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Crates2"]
+shape = SubResource("s20")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Crates2"]
+mesh = SubResource("m20")
+
+[node name="Crates3" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1, -64)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Crates3"]
+shape = SubResource("s21")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Crates3"]
+mesh = SubResource("m21")
+
+[node name="SandbagsL" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.5, -9.9)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/SandbagsL"]
+shape = SubResource("s22")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/SandbagsL"]
+mesh = SubResource("m22")
+
+[node name="SandbagsR" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.5, -9.9)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/SandbagsR"]
+shape = SubResource("s23")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/SandbagsR"]
+mesh = SubResource("m23")
+
+[node name="MidSandbags1" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.5, -21)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/MidSandbags1"]
+shape = SubResource("s24")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/MidSandbags1"]
+mesh = SubResource("m24")
+
+[node name="MidSandbags2" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.5, -40)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/MidSandbags2"]
+shape = SubResource("s25")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/MidSandbags2"]
+mesh = SubResource("m25")
+
+[node name="Dumpster1" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.65, -14)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Dumpster1"]
+shape = SubResource("s26")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Dumpster1"]
+mesh = SubResource("m26")
+
+[node name="Dumpster2" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 0.65, -41)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Dumpster2"]
+shape = SubResource("s27")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Dumpster2"]
+mesh = SubResource("m27")
+
+[node name="EnemySpawns" type="Node3D" parent="."]
+
+[node name="Spawn1" type="Marker3D" parent="EnemySpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -72)
+
+[node name="Spawn2" type="Marker3D" parent="EnemySpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -72)
+
+[node name="Spawn3" type="Marker3D" parent="EnemySpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -72)
+
+[node name="Spawn4" type="Marker3D" parent="EnemySpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -35)
+
+[node name="Spawn5" type="Marker3D" parent="EnemySpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -35)
+
+[node name="CoverPoints" type="Node3D" parent="."]
+
+[node name="Cover1" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -16.9)
+metadata/peek = Vector3(1.1, 0, 0)
+[node name="Cover2" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -20.9)
+metadata/peek = Vector3(-1.1, 0, 0)
+[node name="Cover3" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -31)
+metadata/peek = Vector3(-1.1, 0, 0)
+[node name="Cover4" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -32.6)
+metadata/peek = Vector3(1.2, 0, 0)
+[node name="Cover5" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -32.6)
+metadata/peek = Vector3(-1.2, 0, 0)
+[node name="Cover6" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -46.9)
+metadata/peek = Vector3(1.1, 0, 0)
+[node name="Cover7" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -44.9)
+metadata/peek = Vector3(-1.1, 0, 0)
+[node name="Cover8" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -51)
+metadata/peek = Vector3(1.1, 0, 0)
+[node name="Cover9" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -52.9)
+metadata/peek = Vector3(-1.1, 0, 0)
+[node name="Cover10" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -58.9)
+metadata/peek = Vector3(1.1, 0, 0)
+[node name="Cover11" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -65)
+metadata/peek = Vector3(-1.1, 0, 0)
+[node name="Cover12" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -62.9)
+metadata/peek = Vector3(-1.1, 0, 0)
+[node name="Cover13" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -26.9)
+metadata/peek = Vector3(1.1, 0, 0)
+[node name="Cover14" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -66.9)
+metadata/peek = Vector3(1.1, 0, 0)
+[node name="Cover15" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -37.4)
+metadata/peek = Vector3(1.2, 0, 0)
+[node name="Cover16" type="Marker3D" parent="CoverPoints" groups=["cover_point"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -37.4)
+metadata/peek = Vector3(-1.2, 0, 0)
+[node name="Lamp1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -5)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 14.0
+
+[node name="Lamp2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 5.5, -22)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 14.0
+
+[node name="Lamp3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 5.5, -40)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 14.0
+
+[node name="Lamp4" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 5.5, -58)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 14.0
+
+[node name="YardFloor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, -4.5)
+mesh = SubResource("yard_mesh")
+
+[node name="EnemyBarrier" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10.4)
+collision_layer = 256
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="EnemyBarrier"]
+shape = SubResource("barrier_shape")
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="Fighters" type="Node3D" parent="."]
+
+[node name="Corpses" type="Node3D" parent="."]
+
+[node name="Board" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -9.8)
+billboard = 1
+pixel_size = 0.004
+text = "SURVIVAL"
+font_size = 56
+outline_size = 14
+
+[node name="ProtectionSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -9.75)
+pixel_size = 0.0018
+modulate = Color(0.55, 1, 0.65, 1)
+text = "SPAWN PROTECTION
+You can't be hurt in here - but your shots can't hurt enemies either.
+Step out past the sandbags to fight."
+font_size = 40
+outline_size = 10
+
+[node name="StartButton" parent="." instance=ExtResource("5_button")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, -6.5)
+label_text = "START
+LEVEL"
+
+[node name="ExitPad" parent="." instance=ExtResource("6_pad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, -1.6)
+hold_time = 3.0
+title = "EXIT TO SANDBOX"
+
+[node name="WeaponShop" type="Node3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.45, 0, -4.2)
+script = ExtResource("3_shop")
+category = "w"
+
+[node name="Counter" type="StaticBody3D" parent="WeaponShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="WeaponShop/Counter"]
+shape = SubResource("counter_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="WeaponShop/Counter"]
+mesh = SubResource("counter_mesh")
+
+[node name="DeliveryTable" parent="WeaponShop" instance=ExtResource("4_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0, 0)
+
+[node name="ShopSign" type="Label3D" parent="WeaponShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -0.45)
+pixel_size = 0.0025
+text = "WEAPONS
+Push a button to buy - items appear on the table"
+font_size = 40
+outline_size = 10
+
+[node name="Deliveries" type="Node3D" parent="WeaponShop"]
+
+[node name="GearShop" type="Node3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.45, 0, -4.2)
+script = ExtResource("3_shop")
+category = "g"
+
+[node name="Counter" type="StaticBody3D" parent="GearShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="GearShop/Counter"]
+shape = SubResource("counter_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="GearShop/Counter"]
+mesh = SubResource("counter_mesh")
+
+[node name="DeliveryTable" parent="GearShop" instance=ExtResource("4_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 0, 0)
+
+[node name="ShopSign" type="Label3D" parent="GearShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -0.45)
+pixel_size = 0.0025
+text = "AMMO & GEAR
+Push a button to buy - items appear on the table"
+font_size = 40
+outline_size = 10
+
+[node name="Deliveries" type="Node3D" parent="GearShop"]
+
+[node name="SpotA0" type="Marker3D" parent="WeaponShop/Deliveries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -0.13)
+
+[node name="SpotB0" type="Marker3D" parent="WeaponShop/Deliveries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 0.13)
+
+[node name="SpotA1" type="Marker3D" parent="WeaponShop/Deliveries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1, -0.13)
+
+[node name="SpotB1" type="Marker3D" parent="WeaponShop/Deliveries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1, 0.13)
+
+[node name="SpotA2" type="Marker3D" parent="WeaponShop/Deliveries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 1, -0.13)
+
+[node name="SpotB2" type="Marker3D" parent="WeaponShop/Deliveries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 1, 0.13)
+
+[node name="SpotA0" type="Marker3D" parent="GearShop/Deliveries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, -0.13)
+
+[node name="SpotB0" type="Marker3D" parent="GearShop/Deliveries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, 0.13)
+
+[node name="SpotA1" type="Marker3D" parent="GearShop/Deliveries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 1, -0.13)
+
+[node name="SpotB1" type="Marker3D" parent="GearShop/Deliveries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 1, 0.13)
+
+[node name="SpotA2" type="Marker3D" parent="GearShop/Deliveries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 1, -0.13)
+
+[node name="SpotB2" type="Marker3D" parent="GearShop/Deliveries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 1, 0.13)
+
+[connection signal="pressed" from="StartButton" to="." method="start_level"]
+[connection signal="activated" from="ExitPad" to="." method="exit_to_sandbox"]

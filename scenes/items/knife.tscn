@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/melee.gd" id="1_yp34m"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ivdxo"]
+friction = 0.8
+bounce = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_geglc"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_bgb47"]
+material = SubResource("StandardMaterial3D_geglc")
+size = Vector3(0.022, 0.026, 0.11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cssfy"]
+albedo_color = Color(0.4, 0.41, 0.43, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_rsxpc"]
+material = SubResource("StandardMaterial3D_cssfy")
+size = Vector3(0.012, 0.05, 0.008)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kh8ro"]
+albedo_color = Color(0.75, 0.77, 0.8, 1)
+metallic = 0.95
+roughness = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_8t8nb"]
+material = SubResource("StandardMaterial3D_kh8ro")
+size = Vector3(0.004, 0.03, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q52le"]
+material = SubResource("StandardMaterial3D_kh8ro")
+size = Vector3(0.004, 0.018, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3aboi"]
+material = SubResource("StandardMaterial3D_cssfy")
+size = Vector3(0.024, 0.028, 0.01)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3kmsg"]
+size = Vector3(0.05, 0.06, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gvx7n"]
+size = Vector3(0.05, 0.04, 0.3)
+
+[node name="Knife" type="RigidBody3D" unique_id=1805935811]
+collision_layer = 4
+collision_mask = 29
+mass = 0.3
+physics_material_override = SubResource("PhysicsMaterial_ivdxo")
+continuous_cd = true
+script = ExtResource("1_yp34m")
+hit_force_per_speed = 1.5
+min_hit_speed = 1.5
+damage_per_speed = 14.0
+min_damage = 25.0
+max_damage = 90.0
+stab_depth = 0.15
+blade = true
+
+[node name="Model" type="Node3D" parent="." unique_id=1879836927]
+
+[node name="Handle" type="MeshInstance3D" parent="Model" unique_id=383056521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+mesh = SubResource("BoxMesh_bgb47")
+
+[node name="Guard" type="MeshInstance3D" parent="Model" unique_id=1658690865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.048)
+mesh = SubResource("BoxMesh_rsxpc")
+
+[node name="Blade" type="MeshInstance3D" parent="Model" unique_id=2063393508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.125)
+mesh = SubResource("BoxMesh_8t8nb")
+
+[node name="Tip" type="MeshInstance3D" parent="Model" unique_id=1288213636]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, -0.003, -0.212)
+mesh = SubResource("BoxMesh_q52le")
+
+[node name="Pommel" type="MeshInstance3D" parent="Model" unique_id=969537216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.068)
+mesh = SubResource("BoxMesh_3aboi")
+
+[node name="GripPoint" type="Marker3D" parent="." unique_id=1931523744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="HitArea" type="Area3D" parent="." unique_id=768326427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.15)
+collision_layer = 0
+collision_mask = 29
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea" unique_id=1442872260]
+shape = SubResource("BoxShape3D_3kmsg")
+
+[node name="Shape3" type="CollisionShape3D" parent="." unique_id=622485724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.07)
+shape = SubResource("BoxShape3D_gvx7n")

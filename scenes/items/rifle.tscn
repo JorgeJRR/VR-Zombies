@@ -1,0 +1,372 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/magazine_gun.gd" id="1_gun"]
+[ext_resource type="PackedScene" path="res://scenes/items/rifle_magazine.tscn" id="2_mag"]
+[ext_resource type="PackedScene" path="res://scenes/items/rifle_round.tscn" id="3_round"]
+
+[sub_resource type="PhysicsMaterial" id="phys"]
+friction = 0.8
+bounce = 0.05
+
+[sub_resource type="BoxShape3D" id="main_shape"]
+size = Vector3(0.045, 0.075, 0.97)
+
+[sub_resource type="BoxShape3D" id="grip_shape"]
+size = Vector3(0.026, 0.08, 0.036)
+
+[sub_resource type="BoxShape3D" id="well_shape"]
+size = Vector3(0.03, 0.05, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.09, 0.09, 0.1, 1)
+metallic = 0.5
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="polymer"]
+albedo_color = Color(0.13, 0.13, 0.12, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.02, 0.02, 0.02, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.4, 0.41, 0.43, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="sight_mat"]
+albedo_color = Color(1, 0.55, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.05, 1)
+
+[sub_resource type="StandardMaterial3D" id="flash_mat"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="upper_mesh"]
+material = SubResource("black")
+size = Vector3(0.026, 0.035, 0.2)
+
+[sub_resource type="BoxMesh" id="lower_mesh"]
+material = SubResource("black")
+size = Vector3(0.024, 0.03, 0.17)
+
+[sub_resource type="BoxMesh" id="well_mesh"]
+material = SubResource("black")
+size = Vector3(0.028, 0.042, 0.07)
+
+[sub_resource type="BoxMesh" id="handguard_mesh"]
+material = SubResource("polymer")
+size = Vector3(0.042, 0.046, 0.26)
+
+[sub_resource type="BoxMesh" id="vent_mesh"]
+material = SubResource("dark")
+size = Vector3(0.0425, 0.012, 0.035)
+
+[sub_resource type="BoxMesh" id="rail_mesh"]
+material = SubResource("black")
+size = Vector3(0.022, 0.008, 0.46)
+
+[sub_resource type="CylinderMesh" id="barrel_mesh"]
+material = SubResource("black")
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="hider_mesh"]
+material = SubResource("black")
+top_radius = 0.011
+bottom_radius = 0.011
+height = 0.05
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="bore_mesh"]
+material = SubResource("dark")
+top_radius = 0.0045
+bottom_radius = 0.0045
+height = 0.002
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="front_sight_mesh"]
+material = SubResource("black")
+size = Vector3(0.006, 0.026, 0.01)
+
+[sub_resource type="BoxMesh" id="sight_tip_mesh"]
+material = SubResource("sight_mat")
+size = Vector3(0.004, 0.006, 0.006)
+
+[sub_resource type="BoxMesh" id="rear_sight_mesh"]
+material = SubResource("black")
+size = Vector3(0.022, 0.02, 0.016)
+
+[sub_resource type="BoxMesh" id="aperture_mesh"]
+material = SubResource("dark")
+size = Vector3(0.006, 0.006, 0.017)
+
+[sub_resource type="CylinderMesh" id="tube_mesh"]
+material = SubResource("black")
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.12
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="stock_mesh"]
+material = SubResource("polymer")
+size = Vector3(0.034, 0.07, 0.17)
+
+[sub_resource type="BoxMesh" id="pad_mesh"]
+material = SubResource("dark")
+size = Vector3(0.036, 0.075, 0.015)
+
+[sub_resource type="BoxMesh" id="grip_mesh"]
+material = SubResource("polymer")
+size = Vector3(0.024, 0.08, 0.034)
+
+[sub_resource type="BoxMesh" id="guard_bottom_mesh"]
+material = SubResource("black")
+size = Vector3(0.006, 0.004, 0.05)
+
+[sub_resource type="BoxMesh" id="trigger_mesh"]
+material = SubResource("steel")
+size = Vector3(0.005, 0.018, 0.005)
+
+[sub_resource type="BoxMesh" id="button_mesh"]
+material = SubResource("steel")
+size = Vector3(0.005, 0.008, 0.008)
+
+[sub_resource type="BoxMesh" id="port_mesh"]
+material = SubResource("dark")
+size = Vector3(0.003, 0.014, 0.04)
+
+[sub_resource type="BoxMesh" id="bolt_mesh"]
+material = SubResource("steel")
+size = Vector3(0.002, 0.012, 0.036)
+
+[sub_resource type="BoxMesh" id="handle_mesh"]
+material = SubResource("black")
+size = Vector3(0.034, 0.008, 0.012)
+
+[sub_resource type="BoxMesh" id="mag_upper_mesh"]
+material = SubResource("black")
+size = Vector3(0.022, 0.07, 0.058)
+
+[sub_resource type="BoxMesh" id="mag_lower_mesh"]
+material = SubResource("black")
+size = Vector3(0.022, 0.065, 0.056)
+
+[sub_resource type="BoxMesh" id="mag_base_mesh"]
+material = SubResource("dark")
+size = Vector3(0.026, 0.008, 0.062)
+
+[sub_resource type="SphereMesh" id="flash_mesh"]
+material = SubResource("flash_mat")
+radius = 0.035
+height = 0.07
+radial_segments = 8
+rings = 4
+
+[node name="Rifle" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 13
+mass = 3.2
+physics_material_override = SubResource("phys")
+continuous_cd = true
+script = ExtResource("1_gun")
+damage = 28.0
+magazine_kind = "rifle"
+magazine_scene = ExtResource("2_mag")
+start_magazine_rounds = 30
+magazine_capacity = 30
+slide_travel = 0.03
+rack_grab_distance = 0.07
+fire_interval = 0.085
+automatic = true
+bullet_force = 14.0
+casing_scene = ExtResource("3_round")
+recoil_angle_deg = 3.5
+recoil_distance = 0.02
+recoil_recovery = 14.0
+sound = "rifle"
+haptic_strength = 0.5
+
+[node name="MainShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.13)
+shape = SubResource("main_shape")
+
+[node name="GripShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0, -0.048, 0.058)
+shape = SubResource("grip_shape")
+
+[node name="WellShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.035, -0.045)
+shape = SubResource("well_shape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Upper" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("upper_mesh")
+
+[node name="Lower" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002, 0.01)
+mesh = SubResource("lower_mesh")
+
+[node name="MagWellMesh" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, -0.045)
+mesh = SubResource("well_mesh")
+
+[node name="Handguard" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.23)
+mesh = SubResource("handguard_mesh")
+
+[node name="Vent1" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.17)
+mesh = SubResource("vent_mesh")
+
+[node name="Vent2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.23)
+mesh = SubResource("vent_mesh")
+
+[node name="Vent3" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.29)
+mesh = SubResource("vent_mesh")
+
+[node name="Rail" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.056, -0.13)
+mesh = SubResource("rail_mesh")
+
+[node name="Barrel" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.03, -0.46)
+mesh = SubResource("barrel_mesh")
+
+[node name="FlashHider" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.03, -0.585)
+mesh = SubResource("hider_mesh")
+
+[node name="Bore" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.03, -0.611)
+mesh = SubResource("bore_mesh")
+
+[node name="FrontSight" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.073, -0.34)
+mesh = SubResource("front_sight_mesh")
+
+[node name="FrontSightTip" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.088, -0.34)
+mesh = SubResource("sight_tip_mesh")
+
+[node name="RearSight" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0.08)
+mesh = SubResource("rear_sight_mesh")
+
+[node name="Aperture" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.074, 0.08)
+mesh = SubResource("aperture_mesh")
+
+[node name="BufferTube" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.03, 0.16)
+mesh = SubResource("tube_mesh")
+
+[node name="Stock" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0.27)
+mesh = SubResource("stock_mesh")
+
+[node name="ButtPad" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0.36)
+mesh = SubResource("pad_mesh")
+
+[node name="Grip" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0, -0.048, 0.058)
+mesh = SubResource("grip_mesh")
+
+[node name="GuardBottom" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.036, 0.015)
+mesh = SubResource("guard_bottom_mesh")
+
+[node name="Trigger" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.025, 0.012)
+mesh = SubResource("trigger_mesh")
+
+[node name="MagRelease" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0145, -0.005, -0.008)
+mesh = SubResource("button_mesh")
+
+[node name="EjectionPortMesh" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0125, 0.03, 0)
+mesh = SubResource("port_mesh")
+
+[node name="Slide" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0138, 0.03, 0)
+mesh = SubResource("bolt_mesh")
+
+[node name="ChargingHandle" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.1)
+mesh = SubResource("handle_mesh")
+
+[node name="Magazine" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.115, -0.045)
+
+[node name="Upper" type="MeshInstance3D" parent="Model/Magazine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("mag_upper_mesh")
+
+[node name="Lower" type="MeshInstance3D" parent="Model/Magazine"]
+transform = Transform3D(1, 0, 0, 0, 0.978, -0.208, 0, 0.208, 0.978, 0, -0.035, -0.006)
+mesh = SubResource("mag_lower_mesh")
+
+[node name="Base" type="MeshInstance3D" parent="Model/Magazine"]
+transform = Transform3D(1, 0, 0, 0, 0.978, -0.208, 0, 0.208, 0.978, 0, -0.07, -0.014)
+mesh = SubResource("mag_base_mesh")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.615)
+
+[node name="Flash" type="Node3D" parent="Muzzle"]
+visible = false
+
+[node name="FlashMesh" type="MeshInstance3D" parent="Muzzle/Flash"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.8, 0, 0, -0.035)
+cast_shadow = 0
+mesh = SubResource("flash_mesh")
+
+[node name="FlashLight" type="OmniLight3D" parent="Muzzle/Flash"]
+light_color = Color(1, 0.75, 0.35, 1)
+light_energy = 3.0
+omni_range = 4.0
+
+[node name="GripPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0.056)
+
+[node name="ForeGrip" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -0.24)
+
+[node name="MagWell" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.051, -0.045)
+
+[node name="EjectionPort" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.03, 0)
+
+[node name="SlideRear" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0.1)
+
+[node name="AmmoLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062, 0.135)
+pixel_size = 0.0004
+text = "0+30"
+font_size = 40
+outline_size = 10
+
+[node name="MountMuzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.61)
+
+[node name="MountTop" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.02)
+
+[node name="MountSide" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021, 0.03, -0.28)

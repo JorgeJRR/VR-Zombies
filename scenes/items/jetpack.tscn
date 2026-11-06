@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/jetpack.gd" id="1_s"]
+
+[sub_resource type="PhysicsMaterial" id="phys"]
+friction = 0.8
+bounce = 0.05
+
+[node name="Jetpack" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 13
+mass = 6.0
+physics_material_override = SubResource("phys")
+continuous_cd = true
+script = ExtResource("1_s")

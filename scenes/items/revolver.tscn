@@ -1,0 +1,265 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/revolver.gd" id="1_revolver"]
+
+[sub_resource type="PhysicsMaterial" id="phys"]
+friction = 0.8
+bounce = 0.05
+
+[sub_resource type="BoxShape3D" id="upper_shape"]
+size = Vector3(0.04, 0.055, 0.2)
+
+[sub_resource type="BoxShape3D" id="grip_shape"]
+size = Vector3(0.03, 0.1, 0.045)
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.72, 0.73, 0.76, 1)
+metallic = 0.9
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="dark_steel"]
+albedo_color = Color(0.25, 0.25, 0.27, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.03, 0.03, 0.03, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.42, 0.24, 0.12, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="sight_mat"]
+albedo_color = Color(1, 0.55, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.05, 1)
+
+[sub_resource type="StandardMaterial3D" id="flash_mat"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="top_strap_mesh"]
+material = SubResource("steel")
+size = Vector3(0.018, 0.008, 0.075)
+
+[sub_resource type="BoxMesh" id="bottom_strap_mesh"]
+material = SubResource("steel")
+size = Vector3(0.024, 0.012, 0.075)
+
+[sub_resource type="BoxMesh" id="shield_mesh"]
+material = SubResource("steel")
+size = Vector3(0.026, 0.048, 0.012)
+
+[sub_resource type="BoxMesh" id="front_frame_mesh"]
+material = SubResource("steel")
+size = Vector3(0.022, 0.04, 0.008)
+
+[sub_resource type="CylinderMesh" id="barrel_mesh"]
+material = SubResource("steel")
+top_radius = 0.0095
+bottom_radius = 0.0095
+height = 0.12
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxMesh" id="rib_mesh"]
+material = SubResource("steel")
+size = Vector3(0.008, 0.006, 0.12)
+
+[sub_resource type="BoxMesh" id="underlug_mesh"]
+material = SubResource("steel")
+size = Vector3(0.012, 0.014, 0.105)
+
+[sub_resource type="CylinderMesh" id="bore_mesh"]
+material = SubResource("black")
+top_radius = 0.004
+bottom_radius = 0.004
+height = 0.002
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="front_sight_mesh"]
+material = SubResource("sight_mat")
+size = Vector3(0.003, 0.009, 0.008)
+
+[sub_resource type="BoxMesh" id="rear_sight_mesh"]
+material = SubResource("dark_steel")
+size = Vector3(0.012, 0.005, 0.006)
+
+[sub_resource type="BoxMesh" id="grip_mesh"]
+material = SubResource("wood")
+size = Vector3(0.028, 0.095, 0.038)
+
+[sub_resource type="BoxMesh" id="guard_bottom_mesh"]
+material = SubResource("steel")
+size = Vector3(0.006, 0.004, 0.04)
+
+[sub_resource type="BoxMesh" id="guard_front_mesh"]
+material = SubResource("steel")
+size = Vector3(0.006, 0.018, 0.004)
+
+[sub_resource type="BoxMesh" id="trigger_mesh"]
+material = SubResource("dark_steel")
+size = Vector3(0.005, 0.02, 0.006)
+
+[sub_resource type="BoxMesh" id="hammer_mesh"]
+material = SubResource("dark_steel")
+size = Vector3(0.007, 0.022, 0.01)
+
+[sub_resource type="BoxMesh" id="spur_mesh"]
+material = SubResource("dark_steel")
+size = Vector3(0.007, 0.006, 0.012)
+
+[sub_resource type="BoxMesh" id="latch_mesh"]
+material = SubResource("dark_steel")
+size = Vector3(0.004, 0.008, 0.012)
+
+[sub_resource type="CylinderMesh" id="cylinder_mesh"]
+material = SubResource("steel")
+top_radius = 0.019
+bottom_radius = 0.019
+height = 0.048
+radial_segments = 18
+rings = 1
+
+[sub_resource type="BoxMesh" id="crane_mesh"]
+material = SubResource("steel")
+size = Vector3(0.005, 0.016, 0.006)
+
+[sub_resource type="SphereMesh" id="flash_mesh"]
+material = SubResource("flash_mat")
+radius = 0.04
+height = 0.08
+radial_segments = 8
+rings = 4
+
+[node name="Revolver" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 13
+mass = 1.1
+physics_material_override = SubResource("phys")
+continuous_cd = true
+script = ExtResource("1_revolver")
+damage = 45.0
+fire_interval = 0.3
+bullet_force = 20.0
+recoil_angle_deg = 14.0
+recoil_distance = 0.025
+recoil_recovery = 7.0
+sound = "revolver"
+haptic_strength = 1.0
+
+[node name="UpperShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -0.06)
+shape = SubResource("upper_shape")
+
+[node name="GripShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0, -0.05, 0.055)
+shape = SubResource("grip_shape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="TopStrap" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.037, 0)
+mesh = SubResource("top_strap_mesh")
+
+[node name="BottomStrap" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.011, 0)
+mesh = SubResource("bottom_strap_mesh")
+
+[node name="RecoilShield" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013, 0.033)
+mesh = SubResource("shield_mesh")
+
+[node name="FrontFrame" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, -0.033)
+mesh = SubResource("front_frame_mesh")
+
+[node name="Barrel" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.026, -0.097)
+mesh = SubResource("barrel_mesh")
+
+[node name="Rib" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.036, -0.097)
+mesh = SubResource("rib_mesh")
+
+[node name="Underlug" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, -0.09)
+mesh = SubResource("underlug_mesh")
+
+[node name="Bore" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.026, -0.1575)
+mesh = SubResource("bore_mesh")
+
+[node name="FrontSight" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.043, -0.15)
+mesh = SubResource("front_sight_mesh")
+
+[node name="RearSight" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.043, 0.032)
+mesh = SubResource("rear_sight_mesh")
+
+[node name="Grip" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0, -0.05, 0.055)
+mesh = SubResource("grip_mesh")
+
+[node name="GuardBottom" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.033, -0.004)
+mesh = SubResource("guard_bottom_mesh")
+
+[node name="GuardFront" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.024, -0.024)
+mesh = SubResource("guard_front_mesh")
+
+[node name="Trigger" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.021, -0.006)
+mesh = SubResource("trigger_mesh")
+
+[node name="Hammer" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.04)
+
+[node name="HammerMesh" type="MeshInstance3D" parent="Model/Hammer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0.002)
+mesh = SubResource("hammer_mesh")
+
+[node name="Spur" type="MeshInstance3D" parent="Model/Hammer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0.008)
+mesh = SubResource("spur_mesh")
+
+[node name="Latch" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0145, 0.014, 0.034)
+mesh = SubResource("latch_mesh")
+
+[node name="Crane" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011, -0.004, 0)
+
+[node name="CraneArm" type="MeshInstance3D" parent="Model/Crane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.008, -0.027)
+mesh = SubResource("crane_mesh")
+
+[node name="Cylinder" type="Node3D" parent="Model/Crane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011, 0.018, 0)
+
+[node name="CylinderMesh" type="MeshInstance3D" parent="Model/Crane/Cylinder"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("cylinder_mesh")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, -0.16)
+
+[node name="Flash" type="Node3D" parent="Muzzle"]
+visible = false
+
+[node name="FlashMesh" type="MeshInstance3D" parent="Muzzle/Flash"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.8, 0, 0, -0.04)
+cast_shadow = 0
+mesh = SubResource("flash_mesh")
+
+[node name="FlashLight" type="OmniLight3D" parent="Muzzle/Flash"]
+light_color = Color(1, 0.75, 0.35, 1)
+light_energy = 4.0
+omni_range = 4.0
+
+[node name="GripPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.032, 0.05)

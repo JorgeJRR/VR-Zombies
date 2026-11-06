@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/attachment.gd" id="1_x3ccx"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_is7m1"]
+friction = 0.8
+bounce = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qr8s5"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+metallic = 0.5
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_jcqan"]
+material = SubResource("StandardMaterial3D_qr8s5")
+size = Vector3(0.03, 0.012, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5n6yf"]
+material = SubResource("StandardMaterial3D_qr8s5")
+size = Vector3(0.004, 0.034, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_axd4w"]
+material = SubResource("StandardMaterial3D_qr8s5")
+size = Vector3(0.004, 0.034, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ultc6"]
+material = SubResource("StandardMaterial3D_qr8s5")
+size = Vector3(0.038, 0.004, 0.03)
+
+[sub_resource type="Shader" id="Shader_xhdww"]
+code = "shader_type spatial;
+render_mode unshaded, blend_mix, cull_disabled, shadows_disabled;
+void fragment() {
+	float d = length(UV - 0.5);
+	bool dot = d < 0.04;
+	ALBEDO = dot ? vec3(1.0, 0.12, 0.08) : vec3(0.45, 0.7, 0.85);
+	ALPHA = dot ? 1.0 : 0.1;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iw45j"]
+render_priority = 0
+shader = SubResource("Shader_xhdww")
+
+[sub_resource type="QuadMesh" id="QuadMesh_mnh5r"]
+material = SubResource("ShaderMaterial_iw45j")
+size = Vector2(0.03, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4p3e6"]
+size = Vector3(0.038, 0.05, 0.045)
+
+[node name="RedDot" type="RigidBody3D" unique_id=2128793950]
+collision_layer = 4
+collision_mask = 13
+mass = 0.2
+physics_material_override = SubResource("PhysicsMaterial_is7m1")
+continuous_cd = true
+script = ExtResource("1_x3ccx")
+kind = 5
+slot = "top"
+
+[node name="Model" type="Node3D" parent="." unique_id=429164911]
+
+[node name="Base" type="MeshInstance3D" parent="Model" unique_id=838826931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("BoxMesh_jcqan")
+
+[node name="PostLeft" type="MeshInstance3D" parent="Model" unique_id=1820511737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017, 0.029, 0)
+mesh = SubResource("BoxMesh_5n6yf")
+
+[node name="PostRight" type="MeshInstance3D" parent="Model" unique_id=258616088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017, 0.029, 0)
+mesh = SubResource("BoxMesh_axd4w")
+
+[node name="Hood" type="MeshInstance3D" parent="Model" unique_id=1363429325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.048, 0)
+mesh = SubResource("BoxMesh_ultc6")
+
+[node name="Glass" type="MeshInstance3D" parent="Model" unique_id=1988059720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.029, 0)
+mesh = SubResource("QuadMesh_mnh5r")
+
+[node name="GripPoint" type="Marker3D" parent="." unique_id=150796132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+
+[node name="Shape2" type="CollisionShape3D" parent="." unique_id=1223034970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("BoxShape3D_4p3e6")

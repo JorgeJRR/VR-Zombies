@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bandolier.gd" id="1_bandolier"]
+
+[sub_resource type="PhysicsMaterial" id="phys"]
+friction = 1.0
+bounce = 0.0
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.48, 0.05, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="strap_mat"]
+albedo_color = Color(0.25, 0.16, 0.08, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="pouch_mat"]
+albedo_color = Color(0.33, 0.21, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="buckle_mat"]
+albedo_color = Color(0.7, 0.62, 0.4, 1)
+metallic = 0.9
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="strap_mesh"]
+material = SubResource("strap_mat")
+size = Vector3(0.48, 0.012, 0.05)
+
+[sub_resource type="BoxMesh" id="pouch_mesh"]
+material = SubResource("pouch_mat")
+size = Vector3(0.06, 0.04, 0.085)
+
+[sub_resource type="BoxMesh" id="buckle_mesh"]
+material = SubResource("buckle_mat")
+size = Vector3(0.03, 0.016, 0.055)
+
+[node name="Bandolier" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 13
+mass = 0.8
+physics_material_override = SubResource("phys")
+script = ExtResource("1_bandolier")
+snap_to_grip_point = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("shape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Strap" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("strap_mesh")
+
+[node name="Buckle" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, 0.004, 0)
+mesh = SubResource("buckle_mesh")
+
+[node name="Pouch1" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.02, 0)
+mesh = SubResource("pouch_mesh")
+
+[node name="Pouch2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.02, 0)
+mesh = SubResource("pouch_mesh")
+
+[node name="Pouch3" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("pouch_mesh")
+
+[node name="Pouch4" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.02, 0)
+mesh = SubResource("pouch_mesh")
+
+[node name="Pouch5" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.02, 0)
+mesh = SubResource("pouch_mesh")
+
+[node name="Label3D" type="Label3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.042, 0)
+pixel_size = 0.0006
+text = "BANDOLIER - wear on LEFT hip"
+font_size = 36
+outline_size = 8

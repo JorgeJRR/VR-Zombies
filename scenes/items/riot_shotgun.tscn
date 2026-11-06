@@ -1,0 +1,290 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pump_shotgun.gd" id="1_fkcrw"]
+[ext_resource type="PackedScene" path="res://scenes/items/shell.tscn" id="2_x58qr"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_r0sop"]
+friction = 0.8
+bounce = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qr8s5"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+metallic = 0.5
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_35ldr"]
+material = SubResource("StandardMaterial3D_qr8s5")
+size = Vector3(0.034, 0.055, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_q3u0w"]
+material = SubResource("StandardMaterial3D_qr8s5")
+top_radius = 0.011
+bottom_radius = 0.011
+height = 0.36
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ty1c"]
+albedo_color = Color(0.02, 0.02, 0.02, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_phjta"]
+material = SubResource("StandardMaterial3D_8ty1c")
+size = Vector3(0.026, 0.01, 0.26)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_d0cvc"]
+material = SubResource("StandardMaterial3D_qr8s5")
+top_radius = 0.011
+bottom_radius = 0.011
+height = 0.3
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2o5bn"]
+material = SubResource("StandardMaterial3D_qr8s5")
+top_radius = 0.0125
+bottom_radius = 0.0125
+height = 0.016
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rc1bb"]
+material = SubResource("StandardMaterial3D_8ty1c")
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.002
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sseje"]
+albedo_color = Color(1, 0.55, 0.1, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.9, 0.495, 0.089999996, 0.9)
+
+[sub_resource type="SphereMesh" id="SphereMesh_8raym"]
+material = SubResource("StandardMaterial3D_sseje")
+radius = 0.0028
+height = 0.0056
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lktjk"]
+albedo_color = Color(0.13, 0.13, 0.12, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_jjrrw"]
+material = SubResource("StandardMaterial3D_lktjk")
+size = Vector3(0.044, 0.044, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18rlx"]
+material = SubResource("StandardMaterial3D_8ty1c")
+size = Vector3(0.0455, 0.0455, 0.005)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tqw5h"]
+material = SubResource("StandardMaterial3D_8ty1c")
+size = Vector3(0.0455, 0.0455, 0.005)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y1gul"]
+material = SubResource("StandardMaterial3D_8ty1c")
+size = Vector3(0.0455, 0.0455, 0.005)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tfdqd"]
+material = SubResource("StandardMaterial3D_8ty1c")
+size = Vector3(0.0455, 0.0455, 0.005)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l53tj"]
+material = SubResource("StandardMaterial3D_lktjk")
+size = Vector3(0.028, 0.085, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sel8s"]
+material = SubResource("StandardMaterial3D_lktjk")
+size = Vector3(0.036, 0.07, 0.26)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_geglc"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_00jpt"]
+material = SubResource("StandardMaterial3D_geglc")
+size = Vector3(0.038, 0.075, 0.015)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j16vw"]
+material = SubResource("StandardMaterial3D_qr8s5")
+size = Vector3(0.006, 0.004, 0.045)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cssfy"]
+albedo_color = Color(0.4, 0.41, 0.43, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_pfhkv"]
+material = SubResource("StandardMaterial3D_cssfy")
+size = Vector3(0.005, 0.018, 0.005)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ld36a"]
+material = SubResource("StandardMaterial3D_8ty1c")
+size = Vector3(0.003, 0.018, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pxqsd"]
+material = SubResource("StandardMaterial3D_8ty1c")
+size = Vector3(0.022, 0.002, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87cjg"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.35, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ebob1"]
+material = SubResource("StandardMaterial3D_87cjg")
+radius = 0.05
+height = 0.1
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s4fh3"]
+size = Vector3(0.05, 0.1, 0.84)
+
+[node name="RiotShotgun" type="RigidBody3D" unique_id=1607456930]
+collision_layer = 4
+collision_mask = 13
+mass = 3.0
+physics_material_override = SubResource("PhysicsMaterial_r0sop")
+continuous_cd = true
+script = ExtResource("1_fkcrw")
+tube_capacity = 5
+start_tube = 5
+pump_travel = 0.08
+fire_interval = 0.25
+damage = 14.0
+bullet_force = 34.0
+pellets = 9
+spread_deg = 5.0
+casing_scene = ExtResource("2_x58qr")
+recoil_angle_deg = 12.0
+recoil_distance = 0.035
+recoil_recovery = 7.0
+sound = "shotgun"
+haptic_strength = 1.0
+
+[node name="Model" type="Node3D" parent="." unique_id=755327802]
+
+[node name="Receiver" type="MeshInstance3D" parent="Model" unique_id=913141487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("BoxMesh_35ldr")
+
+[node name="Barrel" type="MeshInstance3D" parent="Model" unique_id=875418978]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.03, -0.28)
+mesh = SubResource("CylinderMesh_q3u0w")
+
+[node name="HeatShield" type="MeshInstance3D" parent="Model" unique_id=551009380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.26)
+mesh = SubResource("BoxMesh_phjta")
+
+[node name="Tube" type="MeshInstance3D" parent="Model" unique_id=776095243]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.005, -0.25)
+mesh = SubResource("CylinderMesh_d0cvc")
+
+[node name="TubeCap" type="MeshInstance3D" parent="Model" unique_id=441382457]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.005, -0.405)
+mesh = SubResource("CylinderMesh_2o5bn")
+
+[node name="Bore" type="MeshInstance3D" parent="Model" unique_id=1368415329]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.03, -0.4605)
+mesh = SubResource("CylinderMesh_rc1bb")
+
+[node name="Bead" type="MeshInstance3D" parent="Model" unique_id=1414534023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.044, -0.45)
+mesh = SubResource("SphereMesh_8raym")
+
+[node name="Pump" type="MeshInstance3D" parent="Model" unique_id=522581196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, -0.24)
+mesh = SubResource("BoxMesh_jjrrw")
+
+[node name="Groove0" type="MeshInstance3D" parent="Model/Pump" unique_id=1049833795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.045)
+mesh = SubResource("BoxMesh_18rlx")
+
+[node name="Groove1" type="MeshInstance3D" parent="Model/Pump" unique_id=542975018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.015)
+mesh = SubResource("BoxMesh_tqw5h")
+
+[node name="Groove2" type="MeshInstance3D" parent="Model/Pump" unique_id=1009663730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.015)
+mesh = SubResource("BoxMesh_y1gul")
+
+[node name="Groove3" type="MeshInstance3D" parent="Model/Pump" unique_id=940134484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.045)
+mesh = SubResource("BoxMesh_tfdqd")
+
+[node name="Grip" type="MeshInstance3D" parent="Model" unique_id=642087607]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, -0.04, 0.06)
+mesh = SubResource("BoxMesh_l53tj")
+
+[node name="Stock" type="MeshInstance3D" parent="Model" unique_id=153588628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0.23)
+mesh = SubResource("BoxMesh_sel8s")
+
+[node name="ButtPad" type="MeshInstance3D" parent="Model" unique_id=1550232113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0.367)
+mesh = SubResource("BoxMesh_00jpt")
+
+[node name="GuardBottom" type="MeshInstance3D" parent="Model" unique_id=2071648273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0.035)
+mesh = SubResource("BoxMesh_j16vw")
+
+[node name="Trigger" type="MeshInstance3D" parent="Model" unique_id=669667966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.018, 0.038)
+mesh = SubResource("BoxMesh_pfhkv")
+
+[node name="PortMesh" type="MeshInstance3D" parent="Model" unique_id=423335104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0165, 0.022, -0.02)
+mesh = SubResource("BoxMesh_ld36a")
+
+[node name="LoadingPortMesh" type="MeshInstance3D" parent="Model" unique_id=1708321271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0128, -0.03)
+mesh = SubResource("BoxMesh_pxqsd")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=734268461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.465)
+
+[node name="Flash" type="Node3D" parent="Muzzle" unique_id=86597127]
+visible = false
+
+[node name="FlashMesh" type="MeshInstance3D" parent="Muzzle/Flash" unique_id=382278223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.8, 0, 0, -0.05)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_ebob1")
+
+[node name="FlashLight" type="OmniLight3D" parent="Muzzle/Flash" unique_id=1723473857]
+light_color = Color(1, 0.75, 0.35, 1)
+light_energy = 5.0
+omni_range = 4.0
+
+[node name="GripPoint" type="Marker3D" parent="." unique_id=308844675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0.058)
+
+[node name="ForeGrip" type="Marker3D" parent="." unique_id=753158911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, -0.24)
+
+[node name="LoadingPort" type="Marker3D" parent="." unique_id=1531454014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, -0.03)
+
+[node name="EjectionPort" type="Marker3D" parent="." unique_id=217364309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032, 0.022, -0.02)
+
+[node name="AmmoLabel" type="Label3D" parent="." unique_id=1132090052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0.09)
+pixel_size = 0.0004
+text = "0+5"
+font_size = 40
+outline_size = 10
+
+[node name="MountTop" type="Marker3D" parent="." unique_id=124074171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0425, 0)
+
+[node name="MountSide" type="Marker3D" parent="." unique_id=2096146700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 0.03, -0.38)
+
+[node name="Shape9" type="CollisionShape3D" parent="." unique_id=1376620743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.045)
+shape = SubResource("BoxShape3D_s4fh3")

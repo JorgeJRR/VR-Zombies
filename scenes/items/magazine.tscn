@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/magazine.gd" id="1_magazine"]
+
+[sub_resource type="PhysicsMaterial" id="phys"]
+friction = 0.8
+bounce = 0.1
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.022, 0.108, 0.034)
+
+[sub_resource type="StandardMaterial3D" id="steel"]
+albedo_color = Color(0.1, 0.1, 0.11, 1)
+metallic = 0.7
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="base"]
+albedo_color = Color(0.04, 0.04, 0.04, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.85, 0.65, 0.25, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="copper"]
+albedo_color = Color(0.75, 0.42, 0.25, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="body_mesh"]
+material = SubResource("steel")
+size = Vector3(0.022, 0.1, 0.032)
+
+[sub_resource type="BoxMesh" id="base_mesh"]
+material = SubResource("base")
+size = Vector3(0.027, 0.008, 0.04)
+
+[sub_resource type="CylinderMesh" id="case_mesh"]
+material = SubResource("brass")
+top_radius = 0.0048
+bottom_radius = 0.0048
+height = 0.019
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="bullet_mesh"]
+material = SubResource("copper")
+top_radius = 0.0015
+bottom_radius = 0.0045
+height = 0.009
+radial_segments = 10
+rings = 1
+
+[node name="Magazine" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 13
+mass = 0.15
+physics_material_override = SubResource("phys")
+continuous_cd = true
+script = ExtResource("1_magazine")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.004, 0)
+shape = SubResource("shape")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("body_mesh")
+
+[node name="BasePlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.001)
+mesh = SubResource("base_mesh")
+
+[node name="TopRound" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.053, 0)
+
+[node name="Case" type="MeshInstance3D" parent="TopRound"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.0035)
+mesh = SubResource("case_mesh")
+
+[node name="Bullet" type="MeshInstance3D" parent="TopRound"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.0105)
+mesh = SubResource("bullet_mesh")
+
+[node name="Top" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+
+[node name="GripPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0)
+
+[node name="CountLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0.0165)
+pixel_size = 0.0003
+text = "15"
+font_size = 40
+outline_size = 10

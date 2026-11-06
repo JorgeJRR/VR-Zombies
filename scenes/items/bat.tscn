@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/melee.gd" id="1_melee"]
+
+[sub_resource type="PhysicsMaterial" id="phys"]
+friction = 0.7
+bounce = 0.2
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.032
+height = 0.8
+
+[sub_resource type="CapsuleShape3D" id="hit_shape"]
+radius = 0.07
+height = 0.42
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.82, 0.66, 0.42, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="tape"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="bat_mesh"]
+material = SubResource("wood")
+top_radius = 0.034
+bottom_radius = 0.015
+height = 0.78
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="knob_mesh"]
+material = SubResource("wood")
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.012
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="tape_mesh"]
+material = SubResource("tape")
+top_radius = 0.0185
+bottom_radius = 0.0175
+height = 0.18
+radial_segments = 14
+rings = 1
+
+[node name="Bat" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 13
+mass = 0.9
+physics_material_override = SubResource("phys")
+continuous_cd = true
+script = ExtResource("1_melee")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.4)
+shape = SubResource("shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.4)
+mesh = SubResource("bat_mesh")
+
+[node name="Knob" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0.006)
+mesh = SubResource("knob_mesh")
+
+[node name="Tape" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.09)
+mesh = SubResource("tape_mesh")
+
+[node name="GripPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.07)
+
+[node name="HitArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.58)
+collision_layer = 0
+collision_mask = 29
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("hit_shape")

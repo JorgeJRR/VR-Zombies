@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/items/sniper.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/lever_repeater.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://scenes/items/rifle_round.tscn" id="3_round"]
+
+[sub_resource type="CylinderMesh" id="lever_mesh"]
+top_radius = 0.004
+bottom_radius = 0.004
+height = 0.11
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.35, 0.21, 0.11, 1)
+roughness = 0.82
+
+[node name="LeverRepeater" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+mass = 4.0
+magazine_kind = "tube_repeater"
+start_with_magazine = false
+start_magazine_rounds = 0
+magazine_capacity = 8
+start_chambered = false
+manual_action = true
+caliber = "556"
+tube_capacity = 8
+start_tube_rounds = 8
+damage = 48.0
+bullet_force = 15.0
+max_range = 240.0
+muzzle_velocity = 510.0
+drag = 0.0025
+zero_distance = 50.0
+fire_interval = 0.35
+recoil_angle_deg = 8.0
+sound = "rifle"
+casing_scene = ExtResource("3_round")
+start_attachments = Array[PackedScene]([])
+
+[node name="Stock" parent="Model" index=0]
+material_override = SubResource("wood")
+
+[node name="Lever" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.03, -0.005, 0.045)
+mesh = SubResource("lever_mesh")
+
+[node name="LoadingPort" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.015)

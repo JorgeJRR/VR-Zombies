@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/grenade.gd" id="1_k3m2s"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i3fgd"]
+friction = 0.8
+bounce = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t72dx"]
+albedo_color = Color(0.28, 0.3, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5wihj"]
+material = SubResource("StandardMaterial3D_t72dx")
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.07
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cssfy"]
+albedo_color = Color(0.4, 0.41, 0.43, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w026k"]
+material = SubResource("StandardMaterial3D_cssfy")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.015
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_kvwp7"]
+material = SubResource("StandardMaterial3D_cssfy")
+size = Vector3(0.008, 0.06, 0.012)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0wgd6"]
+material = SubResource("StandardMaterial3D_cssfy")
+top_radius = 0.011
+bottom_radius = 0.011
+height = 0.003
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_de6ko"]
+shading_mode = 0
+albedo_color = Color(1, 0.1, 0.05, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_mifc7"]
+material = SubResource("StandardMaterial3D_de6ko")
+radius = 0.006
+height = 0.012
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6ma70"]
+size = Vector3(0.056, 0.09, 0.056)
+
+[node name="Grenade" type="RigidBody3D" unique_id=1200079580]
+collision_layer = 4
+collision_mask = 13
+mass = 0.4
+physics_material_override = SubResource("PhysicsMaterial_i3fgd")
+continuous_cd = true
+script = ExtResource("1_k3m2s")
+
+[node name="Model" type="Node3D" parent="." unique_id=1607205490]
+
+[node name="Body" type="MeshInstance3D" parent="Model" unique_id=212048500]
+mesh = SubResource("CylinderMesh_5wihj")
+
+[node name="Cap" type="MeshInstance3D" parent="Model" unique_id=1135529897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.042, 0)
+mesh = SubResource("CylinderMesh_w026k")
+
+[node name="Spoon" type="Node3D" parent="Model" unique_id=652507911]
+
+[node name="SpoonMesh" type="MeshInstance3D" parent="Model/Spoon" unique_id=958098070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.015, 0)
+mesh = SubResource("BoxMesh_kvwp7")
+
+[node name="Pin" type="Node3D" parent="Model" unique_id=2095774303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+
+[node name="Ring" type="MeshInstance3D" parent="Model/Pin" unique_id=2079064540]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.022, 0, 0)
+mesh = SubResource("CylinderMesh_0wgd6")
+
+[node name="Blink" type="MeshInstance3D" parent="Model" unique_id=616789492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.052, 0)
+mesh = SubResource("SphereMesh_mifc7")
+
+[node name="GripPoint" type="Marker3D" parent="." unique_id=1139479870]
+
+[node name="Shape2" type="CollisionShape3D" parent="." unique_id=1231985646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+shape = SubResource("BoxShape3D_6ma70")

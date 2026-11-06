@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/attachment.gd" id="1_xe56y"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7qwfo"]
+friction = 0.8
+bounce = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qr8s5"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+metallic = 0.5
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2d5re"]
+material = SubResource("StandardMaterial3D_qr8s5")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.09
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87cjg"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.35, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mcc3c"]
+material = SubResource("StandardMaterial3D_87cjg")
+top_radius = 0.0125
+bottom_radius = 0.0125
+height = 0.002
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pkn1d"]
+size = Vector3(0.03, 0.032, 0.07)
+
+[node name="Flashlight" type="RigidBody3D" unique_id=336460038]
+collision_layer = 4
+collision_mask = 13
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_7qwfo")
+continuous_cd = true
+script = ExtResource("1_xe56y")
+kind = 3
+
+[node name="Model" type="Node3D" parent="." unique_id=1547264821]
+
+[node name="Body" type="MeshInstance3D" parent="Model" unique_id=315011691]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.017, 0, -0.03)
+mesh = SubResource("CylinderMesh_2d5re")
+
+[node name="Lens" type="MeshInstance3D" parent="Model" unique_id=1321473954]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.017, 0, -0.0755)
+mesh = SubResource("CylinderMesh_mcc3c")
+
+[node name="Emitter" type="Marker3D" parent="." unique_id=568103518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017, 0, -0.077)
+
+[node name="GripPoint" type="Marker3D" parent="." unique_id=1750084422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0, -0.02)
+
+[node name="Shape3" type="CollisionShape3D" parent="." unique_id=1916144265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0, -0.03)
+shape = SubResource("BoxShape3D_pkn1d")

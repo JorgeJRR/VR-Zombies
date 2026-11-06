@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/reset_button.gd" id="1_button"]
+
+[sub_resource type="StandardMaterial3D" id="housing_mat"]
+albedo_color = Color(0.2, 0.2, 0.22, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="housing_mesh"]
+material = SubResource("housing_mat")
+top_radius = 0.045
+bottom_radius = 0.05
+height = 0.02
+radial_segments = 20
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="cap_mat"]
+albedo_color = Color(0.15, 0.7, 0.25, 1)
+roughness = 0.35
+emission_enabled = true
+emission = Color(0.05, 0.5, 0.15, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="CylinderMesh" id="cap_mesh"]
+material = SubResource("cap_mat")
+top_radius = 0.032
+bottom_radius = 0.035
+height = 0.025
+radial_segments = 20
+rings = 1
+
+[sub_resource type="BoxShape3D" id="press_shape"]
+size = Vector3(0.08, 0.05, 0.08)
+
+[node name="ShopButton" type="Node3D"]
+script = ExtResource("1_button")
+press_depth = 0.012
+
+[node name="Housing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("housing_mesh")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("cap_mesh")
+
+[node name="PressArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+collision_layer = 64
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PressArea"]
+shape = SubResource("press_shape")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.002, 0.085)
+pixel_size = 0.0019
+text = "Item
+$0"
+font_size = 32
+outline_size = 8

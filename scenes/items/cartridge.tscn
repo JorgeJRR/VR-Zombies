@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cartridge.gd" id="1_cartridge"]
+
+[sub_resource type="PhysicsMaterial" id="phys"]
+friction = 0.7
+bounce = 0.3
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.011, 0.011, 0.029)
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.85, 0.65, 0.25, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="copper"]
+albedo_color = Color(0.75, 0.42, 0.25, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="case_mesh"]
+material = SubResource("brass")
+top_radius = 0.0048
+bottom_radius = 0.0048
+height = 0.019
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="bullet_mesh"]
+material = SubResource("copper")
+top_radius = 0.0015
+bottom_radius = 0.0045
+height = 0.009
+radial_segments = 10
+rings = 1
+
+[node name="Cartridge" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 13
+mass = 0.012
+physics_material_override = SubResource("phys")
+continuous_cd = true
+script = ExtResource("1_cartridge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("shape")
+
+[node name="Case" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.0035)
+mesh = SubResource("case_mesh")
+
+[node name="Bullet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.0105)
+mesh = SubResource("bullet_mesh")
+
+[node name="GripPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)

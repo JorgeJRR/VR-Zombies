@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/grabbable.gd" id="1_grab"]
+
+[sub_resource type="PhysicsMaterial" id="phys"]
+friction = 0.8
+bounce = 0.05
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.4, 0.4, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+albedo_color = Color(0.62, 0.45, 0.26, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="mesh"]
+material = SubResource("mat")
+size = Vector3(0.4, 0.4, 0.4)
+
+[node name="Crate" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 13
+mass = 4.0
+physics_material_override = SubResource("phys")
+script = ExtResource("1_grab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("mesh")

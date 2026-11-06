@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/attachment.gd" id="1_d35ql"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ylsn2"]
+friction = 0.8
+bounce = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qr8s5"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+metallic = 0.5
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_um148"]
+material = SubResource("StandardMaterial3D_qr8s5")
+size = Vector3(0.02, 0.022, 0.045)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ty1c"]
+albedo_color = Color(0.02, 0.02, 0.02, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_hsmid"]
+material = SubResource("StandardMaterial3D_8ty1c")
+size = Vector3(0.006, 0.016, 0.036000002)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_de6ko"]
+shading_mode = 0
+albedo_color = Color(1, 0.1, 0.05, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_6qj4j"]
+material = SubResource("StandardMaterial3D_de6ko")
+radius = 0.0035
+height = 0.007
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gfwv1"]
+size = Vector3(0.03, 0.032, 0.07)
+
+[node name="LaserSight" type="RigidBody3D" unique_id=131385588]
+collision_layer = 4
+collision_mask = 13
+mass = 0.15
+physics_material_override = SubResource("PhysicsMaterial_ylsn2")
+continuous_cd = true
+script = ExtResource("1_d35ql")
+
+[node name="Model" type="Node3D" parent="." unique_id=214758090]
+
+[node name="Body" type="MeshInstance3D" parent="Model" unique_id=96142023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0, -0.0175)
+mesh = SubResource("BoxMesh_um148")
+
+[node name="Rail" type="MeshInstance3D" parent="Model" unique_id=1737582990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003, 0, -0.0175)
+mesh = SubResource("BoxMesh_hsmid")
+
+[node name="LaserLens" type="MeshInstance3D" parent="Model" unique_id=1807981807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0.005, -0.040000003)
+mesh = SubResource("SphereMesh_6qj4j")
+
+[node name="Emitter" type="Marker3D" parent="." unique_id=2007584103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0.005, -0.042000003)
+
+[node name="GripPoint" type="Marker3D" parent="." unique_id=1658258564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0, -0.02)
+
+[node name="Shape3" type="CollisionShape3D" parent="." unique_id=834293056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0, -0.03)
+shape = SubResource("BoxShape3D_gfwv1")

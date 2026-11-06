@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/popper.gd" id="1_popper"]
+
+[sub_resource type="StandardMaterial3D" id="base_mat"]
+albedo_color = Color(0.2, 0.2, 0.22, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="steel_mat"]
+albedo_color = Color(0.95, 0.95, 0.93, 1)
+metallic = 0.3
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="base_mesh"]
+material = SubResource("base_mat")
+size = Vector3(0.25, 0.04, 0.15)
+
+[sub_resource type="BoxMesh" id="post_mesh"]
+material = SubResource("steel_mat")
+size = Vector3(0.03, 0.45, 0.01)
+
+[sub_resource type="CylinderMesh" id="head_mesh"]
+material = SubResource("steel_mat")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.012
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxShape3D" id="post_shape"]
+size = Vector3(0.03, 0.45, 0.012)
+
+[sub_resource type="CylinderShape3D" id="head_shape"]
+height = 0.014
+radius = 0.12
+
+[node name="Popper" type="Node3D"]
+script = ExtResource("1_popper")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("base_mesh")
+
+[node name="Plate" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+
+[node name="PostShape" type="CollisionShape3D" parent="Plate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("post_shape")
+
+[node name="HeadShape" type="CollisionShape3D" parent="Plate"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.55, 0)
+shape = SubResource("head_shape")
+
+[node name="Post" type="MeshInstance3D" parent="Plate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("post_mesh")
+
+[node name="Head" type="MeshInstance3D" parent="Plate"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.55, 0)
+mesh = SubResource("head_mesh")

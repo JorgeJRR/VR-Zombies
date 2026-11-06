@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ammo_box.gd" id="1_box"]
+[ext_resource type="PackedScene" path="res://scenes/items/shell.tscn" id="2_round"]
+
+[sub_resource type="PhysicsMaterial" id="phys"]
+friction = 0.9
+bounce = 0.05
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.13, 0.075, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="box_mat"]
+albedo_color = Color(0.55, 0.12, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="inside_mat"]
+albedo_color = Color(0.75, 0.7, 0.58, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="bottom_mesh"]
+material = SubResource("inside_mat")
+size = Vector3(0.13, 0.004, 0.06)
+
+[sub_resource type="BoxMesh" id="long_wall_mesh"]
+material = SubResource("box_mat")
+size = Vector3(0.13, 0.075, 0.004)
+
+[sub_resource type="BoxMesh" id="short_wall_mesh"]
+material = SubResource("box_mat")
+size = Vector3(0.004, 0.075, 0.06)
+
+[sub_resource type="BoxMesh" id="lid_mesh"]
+material = SubResource("box_mat")
+size = Vector3(0.132, 0.004, 0.062)
+
+[node name="ShellBox" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 13
+mass = 0.6
+physics_material_override = SubResource("phys")
+script = ExtResource("1_box")
+snap_to_grip_point = false
+round_scene = ExtResource("2_round")
+caliber = "12ga"
+rounds = 10
+columns = 5
+rows = 2
+spacing = Vector2(0.024, 0.024)
+round_size = Vector2(0.0105, 0.068)
+round_y = 0.0005
+round_color = Color(0.75, 0.1, 0.08, 1)
+tip_color = Color(0.55, 0.06, 0.05, 1)
+plastic_rounds = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("shape")
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0355, 0)
+mesh = SubResource("bottom_mesh")
+
+[node name="WallFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.028)
+mesh = SubResource("long_wall_mesh")
+
+[node name="WallBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.028)
+mesh = SubResource("long_wall_mesh")
+
+[node name="WallLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.063, 0, 0)
+mesh = SubResource("short_wall_mesh")
+
+[node name="WallRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.063, 0, 0)
+mesh = SubResource("short_wall_mesh")
+
+[node name="SideLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0305)
+pixel_size = 0.0005
+text = "12 GA x 10"
+font_size = 40
+outline_size = 8
+
+[node name="Lid" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0375, -0.03)
+
+[node name="LidMesh" type="MeshInstance3D" parent="Lid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0.031)
+mesh = SubResource("lid_mesh")
+
+[node name="LidLabel" type="Label3D" parent="Lid"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.0045, 0.031)
+pixel_size = 0.0006
+text = "12 GA"
+font_size = 48
+outline_size = 8
