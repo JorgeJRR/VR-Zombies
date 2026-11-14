@@ -190,6 +190,32 @@ Driving in VR:
 
 The dashboard has a working speedometer and rev counter, a gear readout and a screen with messages. The rear-view mirror shows what's behind you. Engine sound layers change with RPM and throttle; you feel the engine and the road through the wheel.
 
+### Tiger tank crew
+Stand on the **TIGER TANK CREW** pad to crew a Tiger I dug in behind an earth bank, with waves of T-34-85s, Shermans and IS-2s coming across the fields at 500 to 2,000 m. You are both the **gunner** (seated left of the gun, eye to the sight) and the **loader** (standing right of the breech). Switch between them with **left X** (VR) or **Tab** (PC).
+
+**Loading** (loader): the ready rack on the right holds two of each round, and the crew below hands up a new one a few seconds after you take one (the hull count is on each row's label).
+- **PzGr 39**: armour piercing with a cap (black, red tip). Your main round, about 165 mm at the muzzle, less at range.
+- **PzGr 40**: tungsten core (black, white tip). Faster, flatter and harder hitting up close, but it loses penetration quickly, glances off sloped armour sooner and does less damage behind it. Only a few.
+- **Gr 39 HL**: hollow charge (grey). About 95 mm at any range, but slow, so it drops a lot.
+- **SprGr 18**: high explosive (yellow). Hardly penetrates tanks, but breaks tracks and guns and sets off near misses.
+
+To load: pull the **breech lever** back to open the breech (the empty case flies out; an unfired round slides out if you want to change ammo). Push the round's nose into the chamber, and the breech closes by itself. Then flip the **safety** from SICHER to FEUER. The gun will not fire on SICHER. PC: look at the rack, lever or safety and press **E**, then look at the chamber with a round and press **E** to load it.
+
+**Gunning**: the sight (2.5x / 5x) has a large aiming triangle (its tip is the aim point), smaller triangles for leading moving targets, and the **range drum** at the top. Set the drum to the target's range (the commander calls rough ranges) and set the drum's **scale** to the loaded round, because every round drops differently. The gun then rises above the sight line by the right amount. Fire with the trigger on the elevation handwheel. Our own blast hides the target for a moment. Shells fly with real speed, drop and air resistance, and you can follow your tracer.
+
+| Gunner | PC | VR |
+| --- | --- | --- |
+| Traverse turret | A / D or mouse (Ctrl = slow) | Left stick left / right, or crank the traverse handwheel |
+| Elevate gun | W / S or mouse | Left stick up / down, or crank the elevation handwheel |
+| Range drum | Mouse wheel or R / F | Right stick up / down |
+| Drum scale (ammo) | C | Right B |
+| Zoom 2.5x / 5x | Z | Right A |
+| Fire | Left click | Trigger while holding the elevation handwheel (or right trigger with an empty hand) |
+| Look around / back to the sight | Right click | Lean away from the eyepiece |
+| Leave the tank | X | Left menu button |
+
+**Armour**: every enemy plate has its real thickness and slope. A hit counts the plate as thicker the more it slopes away from the shell (45 mm at 60° stops like 90 mm), steep hits **ricochet**, and what is behind the plate matters: ammunition (it may blow the turret off), engine (fire, immobilised), turret ring (jammed turret), tracks (immobilised) or the gun. The sight reports every hit, for example `T-34-85, upper front plate, 45 mm at 59° = 89 mm (round: 126 mm), PENETRATION: KNOCKED OUT`. Fronts are tough and sides, rears and roofs are thin. The IS-2's 120 mm front is very hard to get through. Enemies fire back from halts, and their aim improves with each shot from the same spot. The Tiger's 100 mm front and 120 mm mantlet stop most rounds, but not all.
+
 ## Reset sandbox
 
 The **RESET SANDBOX** button (left of the RESET RAGDOLLS button, in front of the tables) puts everything back the way it was at the start: every gun, magazine, ammo box, attachment, prop and gadget returns to its spot, fresh and full; spent casings, loose rounds and spawned ammo disappear; ragdolls stand up, barrels come back, and the shooting range, steel gallery, bowling pins and basket counter reset. What you hold or have holstered goes back too, and you're healed.
@@ -297,6 +323,7 @@ PC mode starts automatically when no headset is found. To force it with a headse
 | `sandbox_settings.gd` | In-world master, SFX and music controls plus graphics settings with saved preferences |
 | `sandbox_architecture.gd`, `lobby_music.gd` | Lobby building (foyer, hall, six rooms, jukebox), courtyard and the lobby music playlist |
 | `bolt_action.gd`, `ragdoll_part.gd` | Bolt-action rifles; ragdoll body parts that pass hits to `ragdoll.gd` |
+| `tank_crew.gd`, `tank_enemy.gd`, `tank_round.gd`, `tank_sight.gd` | Tiger tank crew mode: Tiger interior and gun handling, shells and armour maths, waves; enemy tanks with armour per plate; grabbable 8.8 cm rounds; the gunner's sight. `tools/tank_smoke_test.gd` loads and fires headless and prints each hit |
 
 Physics layers: 1 world, 2 player, 3 items, 4 ragdoll, 5 enemies, 6 hand poke, 7 interact (buttons), 8 helpers, 9 enemy-only barrier.
 

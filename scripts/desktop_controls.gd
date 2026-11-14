@@ -15,6 +15,7 @@ V  left hand trigger   G  throw   H  holster / draw
 B  store ammo in bandolier   1-5 take from bandolier pouch
 Z  get your guns back (City mode)
 Car mode: X get in / out, W S A D drive (see the kiosk sign)
+Tiger tank: Tab gunner / loader, E rack / lever / safety (see the screen)
 F5 reset ragdolls   Esc free the mouse"""
 
 const RIGHT_REST := Vector3(0.2, -0.2, -0.42)

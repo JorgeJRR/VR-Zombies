@@ -78,6 +78,7 @@
 [ext_resource type="Script" path="res://scripts/car_mode.gd" id="x_car_mode"]
 [ext_resource type="Script" path="res://scripts/bank_chase_mode.gd" id="x_bank_chase"]
 [ext_resource type="Script" path="res://scripts/fortress_defense.gd" id="x_fortress_defense"]
+[ext_resource type="Script" path="res://scripts/tank_crew.gd" id="x_tank_crew"]
 [ext_resource type="Script" path="res://scripts/sandbox_reset.gd" id="x_sandbox_reset"]
 [ext_resource type="Script" path="res://scripts/flight_mode.gd" id="x_flight_mode"]
 [ext_resource type="Script" path="res://scripts/boxing_mode.gd" id="x_boxing_mode"]
@@ -857,6 +858,9 @@ script = ExtResource("x_bank_chase")
 
 [node name="FortressDefense" type="Node3D" parent="."]
 script = ExtResource("x_fortress_defense")
+
+[node name="TankCrew" type="Node3D" parent="."]
+script = ExtResource("x_tank_crew")
 
 [node name="FlightMode" type="Node3D" parent="."]
 position = Vector3(0, 0, 4200)

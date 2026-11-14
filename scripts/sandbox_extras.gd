@@ -56,11 +56,11 @@ const HALL_DOOR_Z := 2.0
 const HALL_DOOR_WIDTH := 3.0
 const HALL_DOOR_HEIGHT := 2.6
 const HALL_WEST := 20.25
-const HALL_EAST := 41.5
+const HALL_EAST := 45.0
 const HALL_HALF_WIDTH := 4.5
 const HALL_HEIGHT := 3.6
 ## Pad rows: x along the hall, z for the north and south rows.
-const HALL_PAD_X := [24.0, 27.5, 31.0, 34.5, 38.0]
+const HALL_PAD_X := [24.0, 27.5, 31.0, 34.5, 38.0, 41.5]
 const HALL_NORTH_Z := HALL_DOOR_Z - 2.9
 const HALL_SOUTH_Z := HALL_DOOR_Z + 2.9
 
@@ -80,6 +80,7 @@ func _build_mode_pads() -> void:
 		{"title": "BANK CHASE", "group": "bank_chase", "info": "Defend the truck"},
 		{"title": "FORTRESS", "group": "fortress_defense", "info": "Defend against zombies"},
 		{"title": "SWAT MODE", "group": "swat_mode", "info": "Night raid: clear the house"},
+		{"title": "TIGER TANK CREW", "group": "tank_crew", "info": "Load and fire the 8.8 cm gun"},
 	]
 	for i in north.size():
 		_mode_pad(north[i], Vector3(HALL_PAD_X[i + 1], 0.0, HALL_NORTH_Z), true)
