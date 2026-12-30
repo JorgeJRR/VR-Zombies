@@ -21,10 +21,7 @@ const TRACKS := [
 const LOOPS_PER_TRACK := 3
 const CROSSFADE_TIME := 3.0
 const AREA_FADE_TIME := 2.0
-const ACTIVITY_GROUPS := [
-	"survival", "city_mode", "plank_mode", "marksman_range", "sniper_range",
-	"car_mode", "bank_chase", "fortress_defense", "flight_mode",
-]
+const ACTIVITY_GROUPS := ["survival", "fortress_defense"]
 
 var paused := false
 

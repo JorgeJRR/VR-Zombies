@@ -200,7 +200,7 @@ func _steady(raw: Basis, grip_world: Vector3, grip_local: Vector3) -> Transform3
 ## Fires one shot from the muzzle. `power` 2 = both barrels at once.
 func fire_round(hand: VRHand, power := 1.0) -> void:
 	var quieter := suppression()
-	# Anyone listening (SWAT mode suspects) hears the shot; suppressed shots carry less far.
+	# Anyone listening hears the shot; suppressed shots carry less far.
 	get_tree().call_group("noise_listener", "on_gunshot", self, muzzle.global_position, quieter)
 	_shot_player.stream = Sfx.gunshot(sound)
 	_shot_player.pitch_scale = randf_range(0.95, 1.05) * (1.3 if quieter > 0.0 else 1.0)

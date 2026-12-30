@@ -1,6 +1,6 @@
 extends Node3D
 ## Extra things in the sandbox, built in code when the game starts:
-## - GAME MODES: pads for City, Plank, Marksman, Car, Bank Chase and Fortress Defense.
+## - GAME MODES: pad for Fortress Defense (the survival pad is in main.tscn).
 ## - GADGETS table: grappling guns, riot shield, medkits, rangefinder.
 ## - GRAPPLE PARK (back left corner): tall pillars, a beam to swing under, a high platform
 ##   and a jump pad that throws you up onto it.
@@ -68,26 +68,13 @@ const HALL_SOUTH_Z := HALL_DOOR_Z + 2.9
 func _build_mode_pads() -> void:
 	_build_mode_hall()
 	# North row (the survival pad from main.tscn takes the first spot).
-	var north := [
-		{"title": "CITY MODE", "group": "city_mode", "info": "Grapple between towers and fight"},
-		{"title": "PLANK MODE", "group": "plank_mode", "info": "Elevator up, walk the plank, jump"},
-		{"title": "MARKSMAN MODE", "group": "marksman_range", "info": "Long-range sniping"},
-		{"title": "BOXING ARENA", "group": "boxing_mode", "info": "Punch, block and dodge in the ring"},
-	]
-	# South row (the flight pad from main.tscn takes the first spot).
+	# South row.
 	var south := [
-		{"title": "CAR MODE", "group": "car_mode", "info": "Deliveries, cars and upgrades"},
-		{"title": "BANK CHASE", "group": "bank_chase", "info": "Defend the truck"},
 		{"title": "FORTRESS", "group": "fortress_defense", "info": "Defend against zombies"},
-		{"title": "SWAT MODE", "group": "swat_mode", "info": "Night raid: clear the house"},
-		{"title": "TIGER TANK CREW", "group": "tank_crew", "info": "Load and fire the 8.8 cm gun"},
 	]
-	for i in north.size():
-		_mode_pad(north[i], Vector3(HALL_PAD_X[i + 1], 0.0, HALL_NORTH_Z), true)
 	for i in south.size():
-		_mode_pad(south[i], Vector3(HALL_PAD_X[i + 1], 0.0, HALL_SOUTH_Z), false)
+		_mode_pad(south[i], Vector3(HALL_PAD_X[i], 0.0, HALL_SOUTH_Z), false)
 	_wall_sign("SURVIVAL MODE\nWaves of enemies, money and a shop", Vector3(HALL_PAD_X[0], 0.0, HALL_NORTH_Z), true)
-	_wall_sign("CESSNA FLIGHT\nCold start, fly, land. Weather changes!", Vector3(HALL_PAD_X[0], 0.0, HALL_SOUTH_Z), false)
 
 
 func _mode_pad(mode: Dictionary, where: Vector3, north_side: bool) -> void:

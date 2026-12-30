@@ -69,20 +69,9 @@
 [ext_resource type="PackedScene" path="res://scenes/items/red_dot.tscn" id="x_red_dot"]
 [ext_resource type="PackedScene" path="res://scenes/items/scope_4x.tscn" id="x_scope_4x"]
 [ext_resource type="PackedScene" path="res://scenes/items/scope_8x.tscn" id="x_scope_8x"]
-[ext_resource type="Script" path="res://scripts/secret_target.gd" id="x_secret_target"]
-[ext_resource type="PackedScene" path="res://scenes/sniper_range.tscn" id="x_sniper_range"]
-[ext_resource type="Script" path="res://scripts/city_mode.gd" id="x_city_mode"]
-[ext_resource type="Script" path="res://scripts/plank_mode.gd" id="x_plank_mode"]
-[ext_resource type="Script" path="res://scripts/marksman_range.gd" id="x_marksman"]
 [ext_resource type="Script" path="res://scripts/sandbox_extras.gd" id="x_extras"]
-[ext_resource type="Script" path="res://scripts/car_mode.gd" id="x_car_mode"]
-[ext_resource type="Script" path="res://scripts/bank_chase_mode.gd" id="x_bank_chase"]
 [ext_resource type="Script" path="res://scripts/fortress_defense.gd" id="x_fortress_defense"]
-[ext_resource type="Script" path="res://scripts/tank_crew.gd" id="x_tank_crew"]
 [ext_resource type="Script" path="res://scripts/sandbox_reset.gd" id="x_sandbox_reset"]
-[ext_resource type="Script" path="res://scripts/flight_mode.gd" id="x_flight_mode"]
-[ext_resource type="Script" path="res://scripts/boxing_mode.gd" id="x_boxing_mode"]
-[ext_resource type="Script" path="res://scripts/swat_mode.gd" id="x_swat_mode"]
 [ext_resource type="Script" path="res://scripts/sandbox_architecture.gd" id="x_sandbox_architecture"]
 [ext_resource type="Script" path="res://scripts/lobby_music.gd" id="x_lobby_music"]
 [ext_resource type="Script" path="res://scripts/ragdoll_walkers.gd" id="x_ragdoll_walkers"]
@@ -195,18 +184,6 @@ size = Vector3(4, 0.005, 0.06)
 [sub_resource type="StandardMaterial3D" id="secret_mat"]
 albedo_color = Color(0.35, 0.05, 0.05, 1)
 roughness = 0.8
-
-[sub_resource type="CylinderMesh" id="secret_mesh"]
-material = SubResource("secret_mat")
-top_radius = 0.06
-bottom_radius = 0.06
-height = 0.02
-radial_segments = 16
-rings = 1
-
-[sub_resource type="CylinderShape3D" id="secret_shape"]
-height = 0.03
-radius = 0.07
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
@@ -361,7 +338,7 @@ Turn: right stick   Move: left stick
 
 Pistol & revolvers: see the signs on the tables
 Shooting range: to the right   Explosives: back left
-GAME MODES (Survival, Flight, City, Car...): door in the right wall
+GAME MODES (Survival, Fortress): door in the right wall
 ARMORY with lots more weapons and attachments: behind you"
 font_size = 40
 outline_size = 10
@@ -609,11 +586,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.93, -0.93)
 [node name="SurvivalPad" parent="." instance=ExtResource("31_pad")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.0, 0, -0.9)
 
-[node name="FlightPad" parent="." instance=ExtResource("31_pad")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.0, 0, 4.9)
-hold_time = 3.0
-title = "CESSNA FLIGHT"
-
 [node name="SurvivalArena" parent="." instance=ExtResource("30_arena")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 0)
 
@@ -812,65 +784,11 @@ Flintlock: push a musket ball into the muzzle, B / Y to cock, then fire."
 font_size = 30
 outline_size = 8
 
-[node name="SecretTarget" type="StaticBody3D" parent="Level"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 2.85, -19.72)
-script = ExtResource("x_secret_target")
-pad_path = NodePath("../../SecretPad")
-
-[node name="Shape" type="CollisionShape3D" parent="Level/SecretTarget"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
-shape = SubResource("secret_shape")
-
-[node name="Mesh" type="MeshInstance3D" parent="Level/SecretTarget"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
-mesh = SubResource("secret_mesh")
-
-[node name="SecretPad" parent="." instance=ExtResource("31_pad")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, -18.2)
-hold_time = 3.0
-title = "SECRET: SNIPER MODE"
-start_hidden = true
-
-[node name="SniperRange" parent="." instance=ExtResource("x_sniper_range")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -400, 0, 0)
-
-[node name="CityMode" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 700)
-script = ExtResource("x_city_mode")
-
-[node name="PlankMode" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -700)
-script = ExtResource("x_plank_mode")
-
-[node name="MarksmanRange" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700, 0, 0)
-script = ExtResource("x_marksman")
-
 [node name="SandboxExtras" type="Node3D" parent="."]
 script = ExtResource("x_extras")
 
-[node name="CarMode" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2600, 0, 2600)
-script = ExtResource("x_car_mode")
-
-[node name="BankChaseMode" type="Node3D" parent="."]
-script = ExtResource("x_bank_chase")
-
 [node name="FortressDefense" type="Node3D" parent="."]
 script = ExtResource("x_fortress_defense")
-
-[node name="TankCrew" type="Node3D" parent="."]
-script = ExtResource("x_tank_crew")
-
-[node name="FlightMode" type="Node3D" parent="."]
-position = Vector3(0, 0, 4200)
-script = ExtResource("x_flight_mode")
-
-[node name="BoxingMode" type="Node3D" parent="."]
-script = ExtResource("x_boxing_mode")
-
-[node name="SwatMode" type="Node3D" parent="."]
-script = ExtResource("x_swat_mode")
 
 [node name="SandboxReset" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, -3.8)
@@ -956,5 +874,3 @@ RANGE"
 [connection signal="pressed" from="AmmoButton" to="AmmoSpawner" method="spawn"]
 [connection signal="pressed" from="RangeButton" to="ShootingRange" method="reset"]
 [connection signal="activated" from="SurvivalPad" to="SurvivalArena" method="enter_from_pad"]
-[connection signal="activated" from="FlightPad" to="FlightMode" method="enter_from_pad"]
-[connection signal="activated" from="SecretPad" to="SniperRange" method="enter_from_pad"]

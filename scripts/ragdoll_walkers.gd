@@ -19,10 +19,7 @@ const CORPSE_TIME := 60.0
 const SPAWN_INTERVAL := 1.0
 ## Don't pop into existence right next to the player.
 const MIN_SPAWN_DISTANCE := 9.0
-const ACTIVITY_GROUPS := [
-	"survival", "city_mode", "plank_mode", "marksman_range", "sniper_range",
-	"car_mode", "bank_chase", "fortress_defense", "flight_mode",
-]
+const ACTIVITY_GROUPS := ["survival", "fortress_defense"]
 const COLORS := [Color(0.95, 0.55, 0.15), Color(0.3, 0.6, 0.95), Color(0.4, 0.8, 0.4), Color(0.9, 0.85, 0.3),
 		Color(0.85, 0.4, 0.75), Color(0.6, 0.6, 0.62), Color(0.9, 0.35, 0.3), Color(0.35, 0.8, 0.8)]
 

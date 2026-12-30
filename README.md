@@ -1,4 +1,13 @@
-# VR Sandbox (Godot 4.7, Meta Quest 3)
+# VR Zombies (Godot 4.7, Meta Quest 3)
+
+Work in progress: a round-based VR zombies game in the spirit of wave survival shooters, built on top of
+[VR Sandbox](https://github.com/fsminecrafter/VRsandbox) by fsminecrafter (GPL-3.0).
+
+This fork keeps the VR player, hands, holsters, weapons, ragdolls, the sandbox lobby, survival mode
+and fortress defense. The unrelated modes (city, plank, marksman, car, bank chase, flight, boxing,
+SWAT, tank crew and the secret sniper mode) were removed.
+
+The rest of this README comes from the original project.
 
 A VR sandbox with gesture movement, real reloading, ammo you find around the map, holsters, a bandolier, a shooting range, explosive barrels, ragdolls and a survival mode with enemies, a shop and helpers. No add-ons needed. Without a headset it runs in PC mode (keyboard and mouse).
 
@@ -109,9 +118,6 @@ A VR sandbox with gesture movement, real reloading, ammo you find around the map
 ### Health and blood
 Blood creeps in from the edges of your view as you lose health, and you hear a heartbeat when it's low. It heals slowly after 5 seconds without damage. Explosions (barrels, grenades) hurt you in the sandbox too; if you die there you respawn after 2 seconds.
 
-### Secret sniper mode
-There's a hidden target somewhere in the sandbox. Shoot it and a pad appears; stand on it to reach a tower above a city. Snipe people walking the streets for 2 minutes: 100 points per kill, +150 for a headshot, +1 per meter past 100 m. Your best score is saved. (Spoiler: the target is a small dark red disc on top of the north wall, behind the right side of the shooting range.)
-
 ### Bandolier
 - An ammo belt that only fits your **left hip slot**, so it takes that whole slot.
 - While you wear it, **5 pouches** appear across your belly. Each pouch holds a stack of loose rounds of one caliber (15 x 9mm, 10 x 5.56, 8 x 7.62, 8 shells or 8 musket balls) or one magazine.
@@ -121,34 +127,7 @@ There's a hidden target somewhere in the sandbox. Shoot it and a pad appears; st
 
 ## Game modes (the GAME MODES hall)
 
-Go through the **GAME MODES** door in the right (east) wall of the sandbox. The hall has a pad for every mode along both walls: Survival, City, Plank and Marksman on one side, Cessna Flight, Car, Bank Chase and Fortress on the other. Stand on a pad for a few seconds. Every mode has an EXIT pad to get back.
-
-### City mode
-You get two grappling guns (one in each hand) and a rifle on your chest. Sling yourself between the skyscrapers to the yellow beam. Land on that roof and a fight starts 3 seconds later. Ammo waits on a crate on every fight roof. Clear 5 roofs as fast as you can; your best time is saved.
-- **Lost a gun?** Press **both thumbsticks in** at the same time (PC: Z) to get the grappling guns and rifle back.
-- Fall into the street (or die) and you go back to the last roof you cleared.
-
-### Plank mode
-Step into the glass elevator on the side of a 120 m skyscraper and wait. On the roof, walk the plank and jump. Land as close to the bullseye in the street as you can. You respawn in front of the elevator after landing. Your best landing is saved.
-
-### Marksman mode
-A long valley with steel plates every 100 m out to 700 m, and no distance signs: use the rangefinder and the drop lines in the scope. Press START for a 90-second round where red plates pop up one at a time at random distances (6 seconds each). Points: 10 + 1 per 10 m.
-
-### Car mode
-You arrive at a kiosk with your car parked next to it. Push the kiosk buttons to choose:
-- **Car**: sedan (4 doors, trunk, hood), pickup truck (crew cab, bed with a tailgate), van (sliding side door, double rear doors) or supercar (scissor doors, front trunk, glass engine cover, V10).
-- **Gearbox**: automatic (P R N D, shifts by itself) or manual (6-speed H pattern with a clutch; it stalls if you stop in gear without the clutch).
-- **Where**: city (streets with working traffic lights, crossings, buildings, parks), farmlands (a country road loop through fields, barns, silos, cows and rolling hills, plus a dirt road and hay bales to knock over) or an endless, streamed highway with three lanes each way and traffic.
-- **Traffic** on or off. Traffic drives on the right, keeps its distance, stops at red lights and stops for you.
-- **Bring car back** if you lost or wrecked it. The **EXIT** pad takes you back to the sandbox. Your choices are saved.
-- Highway drop-offs pay cash. Spend it to unlock vehicles, including the faster supercar, or buy turbo, tyre and brake kits. Bought kits stay as physical parts: carry one to the parked car, open its hood, and fit it into the engine bay to get the performance benefit.
-
-### Bank chase
-You ride in the roof hatch of an armored cash truck on a minigun, facing backwards, while the truck drives down an endless city highway through traffic. Police cars chase you: they weave around traffic, catch up, pull alongside and ram the truck. Every ram damages the truck; when it's wrecked the run is over.
-- **Shoot the driver** (behind the windscreen) and that car loses control and crashes. **Shoot out tyres**: one flat pulls the car to that side and slows it, two flats spin it out. Police that hit traffic or the barrier crash too.
-- **Aiming**: in VR, point with either hand and pull its trigger; on PC aim with the mouse and hold left click. A red laser and dot show where the barrel points.
-- The minigun spins up before it fires and overheats if you hold the trigger too long (watch GUN HEAT on the panel next to the gun).
-- **RESTART** and **EXIT** buttons are next to the gun (PC: look at one and press E, or press **R** / **Escape**; VR menu button also exits).
+Go through the **GAME MODES** door in the right (east) wall of the sandbox. The hall has a pad for each mode: Survival on one side, Fortress on the other. Stand on a pad for a few seconds. Every mode has an EXIT pad to get back.
 
 ### Fortress defense
 Hold the gate against bigger and tougher zombie waves. You stand on the wall-walk above the gate with a mounted machine gun and can see the whole field. Zombies come from the red beacons at the far end (the ones in use light up and say INCOMING; more of them open up in later waves) and walk to the gate. If the gate breaks, the fortress is lost.
@@ -156,65 +135,6 @@ Hold the gate against bigger and tougher zombie waves. You stand on the wall-wal
 - After a wave is cleared you get money, a little ammo and a small gate repair, and the next wave starts on its own after 25 seconds (or press START WAVE sooner). Ammo is limited: buy AMMO when you run low.
 - **Aiming**: point with either hand and pull its trigger in VR, or the mouse on PC. A laser and dot show where the gun points. Press B/Y in VR (R on PC) to reload.
 - **The console** on your right: START WAVE, DAMAGE, FIRE RATE, AMMO, SHOOTER (hire up to three rifle shooters), RELOAD, RESTART and EXIT. Poke a button in VR, or look at it and press E on PC. Prices and your money are on the board above it. PC keys also work: Enter starts a wave, 1–4 buy, Escape leaves.
-
-### Flight mode
-Stand on the **CESSNA FLIGHT** pad for 3 seconds to board a cold-and-dark, Cessna-inspired trainer on the Cedar Valley airfield. Start it yourself: switch on **MASTER** and **FUEL**, set **MIXTURE** to rich, press **PRIMER** three times, cycle **MAGNETO** to BOTH, then press **START**. The cockpit display shows the start checklist, indicated airspeed, altitude, heading, vertical speed, fuel and stall warning. Release the parking brake, advance the throttle, and build speed on the runway before pitching up; use the four flap detents as needed. The flight model works with energy: thrust, drag, lift and gravity act on the aircraft's speed, so pulling up to climb bleeds off airspeed and diving picks it up again. Hands off, it's trimmed to fly at about 70 knots; full back on the yoke stalls the wing (one wing may drop). Banked turns come out coordinated, and touchdowns are rated: over about 790 fpm, a wingtip strike or a nose-first landing is a crash and puts you back on the runway.
-
-**Weather** changes on its own every minute or two between clear, cloudy, rain and thunderstorms (press **WEATHER** on the panel, or **N** on PC, to change it). Wind blows from a slowly changing direction and gets stronger with the weather; gusts, up and down drafts and turbulence bounce the aircraft around, and a crosswind turns the nose into the wind on the runway. In rain, water beads on the windows and drops run down the glass, and in flight the airflow pushes them back along the windows. Storms bring dark skies, fog, lightning and thunder. The display shows the weather and the wind (direction it blows from / knots). Press **Escape** (or the VR menu button), or the cockpit EXIT button, to return to the sandbox.
-
-| Flight controls | PC | VR |
-| --- | --- | --- |
-| Pitch / elevator | W / S | Pull or push the yoke; left thumbstick vertical also works |
-| Bank / ailerons | A / D | Move the yoke left or right; right thumbstick horizontal also works |
-| Rudder | Q / E | Left thumbstick horizontal |
-| Throttle | Hold Shift / Ctrl to increase / decrease | Grip the throttle lever and move it forward / back |
-| Flaps | G cycles 0°, 10°, 20°, 30° | Press FLAPS on the panel |
-| Parking brake | B toggles | Press BRAKES on the panel |
-| Change weather | N | Press WEATHER on the panel |
-| Cockpit controls | Look at a switch and press E | Push a switch with a hand |
-
-Driving in VR:
-| Action | How |
-| --- | --- |
-| Open a door, trunk, hood, tailgate | Grab its handle and swing it. Push it shut and it latches. |
-| Get in / out | With the driver door open, stand next to it and press A / X with an empty hand. To get out, open the door from inside (inner handle) and press A / X. |
-| Start the engine | Poke ENGINE START on the dashboard (automatic: in P or N; manual: clutch in or neutral). |
-| Steer | Grip the steering wheel with one or both hands and turn it. |
-| Gas / brake | Right trigger / left trigger. |
-| Gears | Grab the gear lever between the seats and move it (PRND, or the H pattern). Paddles: right B up, right A down while holding the wheel. |
-| Clutch (manual) | Push the left thumbstick down. Holding the gear lever also works the clutch. |
-| Handbrake | Pull up the lever behind the gear lever, or hold left Y while holding the wheel (great for drifting). |
-| Horn | Poke the middle of the wheel, or left X while holding the wheel. |
-| Buttons | Poke them: lights, hazards, left / right indicators, AUTO / MANUAL, RE-CENTER (puts your head back in the seat), FLIP CAR. |
-| Flip the car back on its wheels | FLIP CAR button, or press both thumbsticks in. |
-
-The dashboard has a working speedometer and rev counter, a gear readout and a screen with messages. The rear-view mirror shows what's behind you. Engine sound layers change with RPM and throttle; you feel the engine and the road through the wheel.
-
-### Tiger tank crew
-Stand on the **TIGER TANK CREW** pad to crew a Tiger I dug in behind an earth bank, with waves of T-34-85s, Shermans and IS-2s coming across the fields at 500 to 2,000 m. You are both the **gunner** (seated left of the gun, eye to the sight) and the **loader** (standing right of the breech). Switch between them with **left X** (VR) or **Tab** (PC).
-
-**Loading** (loader): the ready rack on the right holds two of each round, and the crew below hands up a new one a few seconds after you take one (the hull count is on each row's label).
-- **PzGr 39**: armour piercing with a cap (black, red tip). Your main round, about 165 mm at the muzzle, less at range.
-- **PzGr 40**: tungsten core (black, white tip). Faster, flatter and harder hitting up close, but it loses penetration quickly, glances off sloped armour sooner and does less damage behind it. Only a few.
-- **Gr 39 HL**: hollow charge (grey). About 95 mm at any range, but slow, so it drops a lot.
-- **SprGr 18**: high explosive (yellow). Hardly penetrates tanks, but breaks tracks and guns and sets off near misses.
-
-To load: pull the **breech lever** back to open the breech (the empty case flies out; an unfired round slides out if you want to change ammo). Push the round's nose into the chamber, and the breech closes by itself. Then flip the **safety** from SICHER to FEUER. The gun will not fire on SICHER. PC: look at the rack, lever or safety and press **E**, then look at the chamber with a round and press **E** to load it.
-
-**Gunning**: the sight (2.5x / 5x) has a large aiming triangle (its tip is the aim point), smaller triangles for leading moving targets, and the **range drum** at the top. Set the drum to the target's range (the commander calls rough ranges) and set the drum's **scale** to the loaded round, because every round drops differently. The gun then rises above the sight line by the right amount. Fire with the trigger on the elevation handwheel. Our own blast hides the target for a moment. Shells fly with real speed, drop and air resistance, and you can follow your tracer.
-
-| Gunner | PC | VR |
-| --- | --- | --- |
-| Traverse turret | A / D or mouse (Ctrl = slow) | Left stick left / right, or crank the traverse handwheel |
-| Elevate gun | W / S or mouse | Left stick up / down, or crank the elevation handwheel |
-| Range drum | Mouse wheel or R / F | Right stick up / down |
-| Drum scale (ammo) | C | Right B |
-| Zoom 2.5x / 5x | Z | Right A |
-| Fire | Left click | Trigger while holding the elevation handwheel (or right trigger with an empty hand) |
-| Look around / back to the sight | Right click | Lean away from the eyepiece |
-| Leave the tank | X | Left menu button |
-
-**Armour**: every enemy plate has its real thickness and slope. A hit counts the plate as thicker the more it slopes away from the shell (45 mm at 60° stops like 90 mm), steep hits **ricochet**, and what is behind the plate matters: ammunition (it may blow the turret off), engine (fire, immobilised), turret ring (jammed turret), tracks (immobilised) or the gun. The sight reports every hit, for example `T-34-85, upper front plate, 45 mm at 59° = 89 mm (round: 126 mm), PENETRATION: KNOCKED OUT`. Fronts are tough and sides, rears and roofs are thin. The IS-2's 120 mm front is very hard to get through. Enemies fire back from halts, and their aim improves with each shot from the same spot. The Tiger's 100 mm front and 120 mm mantlet stop most rounds, but not all.
 
 ## Reset sandbox
 
@@ -254,10 +174,6 @@ PC mode starts automatically when no headset is found. To force it with a headse
 | V | Left-hand trigger (e.g. open an ammo box held in the left hand) |
 | G / H | Throw / holster or draw |
 | B / 1-5 | Store the ammo in your hand in the bandolier / take from pouch 1-5 |
-| Z | City mode: get your guns back |
-| X | Car mode: get in / out (next to the driver door) |
-| In a car | W / S gas / brake, A / D steer, Space handbrake, R / F shift up / down, C clutch, I engine, L lights, H horn, K hazards, , / . indicators, M automatic / manual, Backspace flip the car, mouse looks around. E on a handle or dashboard button uses it. |
-| In flight mode | W / S pitch, A / D bank, Q / E rudder, Shift / Ctrl throttle, G flaps, B parking brake. |
 | F1 / F5 / Esc | Hide help / reset ragdolls / free the mouse |
 
 ## The map
@@ -275,7 +191,6 @@ PC mode starts automatically when no headset is found. To force it with a headse
 - **Lobby building and courtyard**: through the west passage is a foyer and a hall with six rooms: quiet lounge, workshop, game room (pool table, mini hoop, darts), arcade, music room and cafe, with props you can pick up. The south entrance leads to an outdoor courtyard with trees and a fountain.
 - **Explosive barrels** can be picked up and carried; they still detonate when shot or hit and respawn after a short delay.
 - **Lobby music**: three tracks that crossfade, playing while you are in the lobby, the lobby building or the courtyard, and fading out during activities and while seated. The jukebox in the music room skips tracks and pauses. Adjust the level with the MUSIC controls on the settings panel.
-- **Flight mode**: the CESSNA FLIGHT pad in the GAME MODES hall launches the cold-start trainer activity.
 - **Bowling lane** (left side): three balls, ten pins, a pin counter and a RESET PINS button.
 - **Basketball hoop** (back right, on the wall) with a basket counter.
 - A **moving target** sliding along the back of the shooting range.
@@ -302,19 +217,12 @@ PC mode starts automatically when no headset is found. To force it with a headse
 | `bandolier.gd`, `ammo_pouch.gd` | Bandolier and its pouches |
 | `attachment.gd`, `scope_sight.gd` | Suppressors, lasers, lights, red dots and working scopes |
 | `grenade.gd`, `explosion.gd` | Grenades and the shared explosion code |
-| `sniper_range.gd`, `secret_target.gd` | The secret sniper mode (the city is built in code) |
-| `city_mode.gd`, `plank_mode.gd`, `marksman_range.gd`, `steel_plate.gd` | City, plank and marksman modes (built in code) |
-| `bank_chase_mode.gd`, `fortress_defense.gd`, `fortress_zombie.gd`, `turret_aim.gd` | Bank chase (truck, highway, police and traffic driving) and fortress defense; shared aiming laser and dot for mounted guns |
+| `fortress_defense.gd`, `fortress_zombie.gd`, `turret_aim.gd` | Fortress defense (zombie waves at a gate); aiming laser and dot for mounted guns |
 | `sandbox_extras.gd` | GAME MODES hall and its pads, gadgets, grapple park, bowling, basketball, moving target, steel gallery |
 | `sandbox_reset.gd` | The RESET SANDBOX button: remembers every item at the start and rebuilds them |
-| `car_mode.gd` | Car mode: kiosk, picking the car / gearbox / map / traffic, spawning, saving your choices |
-| `car.gd` | The car you drive: engine and gearbox (automatic and manual), brakes, steering, controls, lights, sounds, mirror, getting in and out |
-| `car_builder.gd` | Builds the four car models (body, glass, doors, wheels, lights, interior) and their driving numbers |
-| `car_map.gd` | Builds the city, farmlands and highway, the traffic lights and the routes traffic follows |
-| `traffic_car.gd` | Self-driving traffic |
-| `car_control.gd`, `car_opening.gd`, `car_button.gd` | Handles you grip (wheel, gear lever, handbrake, door handles), opening doors / trunk / hood, dashboard buttons |
-| `flight_mode.gd`, `flight_weather.gd` | Flight mode: airfield, trainer, cockpit, flight model; weather, wind, rain, drops on the windows, lightning. `tools/flight_smoke_test.gd` flies a test circuit headless and prints the numbers |
-| `car_sfx.gd` | Engine (inline 4, V8, diesel, V10), tyre screech, wind, horn, starter, doors, indicators |
+| `car_control.gd`, `car_button.gd` | Generic grip handles and push buttons (kept from the car mode; used by the settings panel, jukebox and fortress console) |
+| `steel_plate.gd` | Reactive steel plates (steel gallery) |
+| `tools/modes_smoke_test.gd` | Runs survival and fortress defense headless for a few seconds. Run: `godot --headless --path . -s res://tools/modes_smoke_test.gd -- --pc` |
 | `grapple_gun.gd`, `riot_shield.gd`, `medkit.gd`, `rangefinder.gd` | Gadgets (their models are built in code) |
 | `level_builder.gd` | Helpers for building levels in code |
 | `tools/weapon_builder.gd` | Builds the new weapon, magazine and attachment scenes from simple shapes. Run: `godot --headless --path . -s res://tools/weapon_builder.gd` (overwrites those scenes) |
@@ -323,7 +231,6 @@ PC mode starts automatically when no headset is found. To force it with a headse
 | `sandbox_settings.gd` | In-world master, SFX and music controls plus graphics settings with saved preferences |
 | `sandbox_architecture.gd`, `lobby_music.gd` | Lobby building (foyer, hall, six rooms, jukebox), courtyard and the lobby music playlist |
 | `bolt_action.gd`, `ragdoll_part.gd` | Bolt-action rifles; ragdoll body parts that pass hits to `ragdoll.gd` |
-| `tank_crew.gd`, `tank_enemy.gd`, `tank_round.gd`, `tank_sight.gd` | Tiger tank crew mode: Tiger interior and gun handling, shells and armour maths, waves; enemy tanks with armour per plate; grabbable 8.8 cm rounds; the gunner's sight. `tools/tank_smoke_test.gd` loads and fires headless and prints each hit |
 
 Physics layers: 1 world, 2 player, 3 items, 4 ragdoll, 5 enemies, 6 hand poke, 7 interact (buttons), 8 helpers, 9 enemy-only barrier.
 
@@ -338,7 +245,6 @@ Physics layers: 1 world, 2 player, 3 items, 4 ragdoll, 5 enemies, 6 hand poke, 7
 - **Gun position in hand**: move the `HoldPoint` node under `LeftHand` / `RightHand`.
 - **Holster positions**: move the slots under `Player/Holsters`.
 - **Two-handed steadying**: on any gun scene, **Steady Scoped** (5) and **Steady Unscoped** (12). Lower = steadier but heavier. Untick **Two Hand Steadying** to switch it off.
-- **Cars**: the driving numbers for each car (mass, torque, gears, grip, brakes, suspension) are in `TYPES` at the top of `scripts/car_builder.gd`. Grip (`slip`) around 1.0 is realistic; higher is more arcade.
 - **Grappling**: `scripts/grapple_gun.gd` (range, reel speed, pull, top speed, ledge pop) and the **Grappling** group on `Player` (steering and air drag while flying).
 
 ## Playing on PC with Steam Link (or SteamVR)
