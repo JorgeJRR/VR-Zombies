@@ -21,7 +21,7 @@ const TRACKS := [
 const LOOPS_PER_TRACK := 3
 const CROSSFADE_TIME := 3.0
 const AREA_FADE_TIME := 2.0
-const ACTIVITY_GROUPS := ["survival", "fortress_defense"]
+const ACTIVITY_GROUPS := ["survival", "fortress_defense", "zombies_mode"]
 
 var paused := false
 

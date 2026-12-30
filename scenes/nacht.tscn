@@ -1,0 +1,498 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/zombies_mode.gd" id="1_mode"]
+[ext_resource type="Script" path="res://scripts/barricade_window.gd" id="2_window"]
+[ext_resource type="Script" path="res://scripts/wall_buy.gd" id="3_wallbuy"]
+[ext_resource type="Shader" path="res://materials/grid.gdshader" id="4_grid"]
+[ext_resource type="PackedScene" path="res://scenes/props/stand_pad.tscn" id="5_pad"]
+
+[sub_resource type="NavigationMesh" id="navmesh"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+agent_height = 2.0
+agent_radius = 0.5
+agent_max_climb = 0.25
+
+[sub_resource type="ShaderMaterial" id="dirt"]
+render_priority = 0
+shader = ExtResource("4_grid")
+shader_parameter/base_color = Color(0.16, 0.14, 0.11, 1)
+shader_parameter/line_color = Color(0.19, 0.17, 0.13, 1)
+shader_parameter/cell_size = 2.0
+shader_parameter/line_width = 1.2
+shader_parameter/roughness_value = 0.92
+
+[sub_resource type="ShaderMaterial" id="plaster"]
+render_priority = 0
+shader = ExtResource("4_grid")
+shader_parameter/base_color = Color(0.42, 0.39, 0.34, 1)
+shader_parameter/line_color = Color(0.34, 0.31, 0.27, 1)
+shader_parameter/cell_size = 0.6
+shader_parameter/line_width = 1.2
+shader_parameter/roughness_value = 0.92
+
+[sub_resource type="ShaderMaterial" id="planks"]
+render_priority = 0
+shader = ExtResource("4_grid")
+shader_parameter/base_color = Color(0.3, 0.22, 0.15, 1)
+shader_parameter/line_color = Color(0.22, 0.16, 0.1, 1)
+shader_parameter/cell_size = 0.35
+shader_parameter/line_width = 1.2
+shader_parameter/roughness_value = 0.92
+
+[sub_resource type="ShaderMaterial" id="roof"]
+render_priority = 0
+shader = ExtResource("4_grid")
+shader_parameter/base_color = Color(0.2, 0.18, 0.16, 1)
+shader_parameter/line_color = Color(0.16, 0.14, 0.12, 1)
+shader_parameter/cell_size = 0.5
+shader_parameter/line_width = 1.2
+shader_parameter/roughness_value = 0.92
+
+[sub_resource type="ShaderMaterial" id="wood"]
+render_priority = 0
+shader = ExtResource("4_grid")
+shader_parameter/base_color = Color(0.36, 0.26, 0.17, 1)
+shader_parameter/line_color = Color(0.28, 0.2, 0.13, 1)
+shader_parameter/cell_size = 0.4
+shader_parameter/line_width = 1.2
+shader_parameter/roughness_value = 0.92
+
+[sub_resource type="BoxShape3D" id="shape_0"]
+size = Vector3(40, 0.5, 40)
+
+[sub_resource type="BoxMesh" id="mesh_0"]
+size = Vector3(40, 0.5, 40)
+
+[sub_resource type="BoxShape3D" id="shape_1"]
+size = Vector3(2.2, 3, 0.3)
+
+[sub_resource type="BoxMesh" id="mesh_1"]
+size = Vector3(2.2, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="shape_2"]
+size = Vector3(1.2, 1, 0.3)
+
+[sub_resource type="BoxMesh" id="mesh_2"]
+size = Vector3(1.2, 1, 0.3)
+
+[sub_resource type="BoxShape3D" id="shape_3"]
+size = Vector3(1.2, 0.8, 0.3)
+
+[sub_resource type="BoxMesh" id="mesh_3"]
+size = Vector3(1.2, 0.8, 0.3)
+
+[sub_resource type="BoxShape3D" id="shape_4"]
+size = Vector3(3.8, 3, 0.3)
+
+[sub_resource type="BoxMesh" id="mesh_4"]
+size = Vector3(3.8, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="shape_5"]
+size = Vector3(10.6, 3, 0.3)
+
+[sub_resource type="BoxMesh" id="mesh_5"]
+size = Vector3(10.6, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="shape_6"]
+size = Vector3(0.3, 3, 3.9)
+
+[sub_resource type="BoxMesh" id="mesh_6"]
+size = Vector3(0.3, 3, 3.9)
+
+[sub_resource type="BoxShape3D" id="shape_7"]
+size = Vector3(0.3, 1, 1.2)
+
+[sub_resource type="BoxMesh" id="mesh_7"]
+size = Vector3(0.3, 1, 1.2)
+
+[sub_resource type="BoxShape3D" id="shape_8"]
+size = Vector3(0.3, 0.8, 1.2)
+
+[sub_resource type="BoxMesh" id="mesh_8"]
+size = Vector3(0.3, 0.8, 1.2)
+
+[sub_resource type="BoxShape3D" id="shape_9"]
+size = Vector3(0.3, 3, 2.9)
+
+[sub_resource type="BoxMesh" id="mesh_9"]
+size = Vector3(0.3, 3, 2.9)
+
+[sub_resource type="BoxShape3D" id="shape_10"]
+size = Vector3(0.3, 3, 4.4)
+
+[sub_resource type="BoxMesh" id="mesh_10"]
+size = Vector3(0.3, 3, 4.4)
+
+[sub_resource type="BoxShape3D" id="shape_11"]
+size = Vector3(0.3, 3, 2.4)
+
+[sub_resource type="BoxMesh" id="mesh_11"]
+size = Vector3(0.3, 3, 2.4)
+
+[sub_resource type="BoxShape3D" id="shape_12"]
+size = Vector3(1.6, 0.85, 0.8)
+
+[sub_resource type="BoxMesh" id="mesh_12"]
+size = Vector3(1.6, 0.85, 0.8)
+
+[sub_resource type="BoxShape3D" id="shape_13"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="BoxMesh" id="mesh_13"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="BoxShape3D" id="shape_14"]
+size = Vector3(0.7, 0.7, 0.7)
+
+[sub_resource type="BoxMesh" id="mesh_14"]
+size = Vector3(0.7, 0.7, 0.7)
+
+[sub_resource type="BoxShape3D" id="shape_15"]
+size = Vector3(10.6, 0.2, 8.6)
+
+[sub_resource type="BoxMesh" id="mesh_15"]
+size = Vector3(10.6, 0.2, 8.6)
+
+[sub_resource type="BoxShape3D" id="shape_16"]
+size = Vector3(10, 0.01, 8)
+
+[sub_resource type="BoxMesh" id="mesh_16"]
+size = Vector3(10, 0.01, 8)
+
+[node name="Nacht" type="Node3D"]
+script = ExtResource("1_mode")
+
+[node name="Navigation" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("navmesh")
+
+[node name="Ground" type="StaticBody3D" parent="Navigation"]
+position = Vector3(0, -0.25, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Ground"]
+shape = SubResource("shape_0")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Ground"]
+mesh = SubResource("mesh_0")
+surface_material_override/0 = SubResource("dirt")
+
+[node name="WallNorth1" type="StaticBody3D" parent="Navigation"]
+position = Vector3(-4.2, 1.5, -4.15)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallNorth1"]
+shape = SubResource("shape_1")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallNorth1"]
+mesh = SubResource("mesh_1")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallNorth2" type="StaticBody3D" parent="Navigation"]
+position = Vector3(-2.5, 0.5, -4.15)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallNorth2"]
+shape = SubResource("shape_2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallNorth2"]
+mesh = SubResource("mesh_2")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallNorth3" type="StaticBody3D" parent="Navigation"]
+position = Vector3(-2.5, 2.6, -4.15)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallNorth3"]
+shape = SubResource("shape_3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallNorth3"]
+mesh = SubResource("mesh_3")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallNorth4" type="StaticBody3D" parent="Navigation"]
+position = Vector3(0, 1.5, -4.15)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallNorth4"]
+shape = SubResource("shape_4")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallNorth4"]
+mesh = SubResource("mesh_4")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallNorth5" type="StaticBody3D" parent="Navigation"]
+position = Vector3(2.5, 0.5, -4.15)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallNorth5"]
+shape = SubResource("shape_2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallNorth5"]
+mesh = SubResource("mesh_2")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallNorth6" type="StaticBody3D" parent="Navigation"]
+position = Vector3(2.5, 2.6, -4.15)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallNorth6"]
+shape = SubResource("shape_3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallNorth6"]
+mesh = SubResource("mesh_3")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallNorth7" type="StaticBody3D" parent="Navigation"]
+position = Vector3(4.2, 1.5, -4.15)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallNorth7"]
+shape = SubResource("shape_1")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallNorth7"]
+mesh = SubResource("mesh_1")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallSouth1" type="StaticBody3D" parent="Navigation"]
+position = Vector3(0, 1.5, 4.15)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallSouth1"]
+shape = SubResource("shape_5")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallSouth1"]
+mesh = SubResource("mesh_5")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallEast1" type="StaticBody3D" parent="Navigation"]
+position = Vector3(5.15, 1.5, -2.05)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallEast1"]
+shape = SubResource("shape_6")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallEast1"]
+mesh = SubResource("mesh_6")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallEast2" type="StaticBody3D" parent="Navigation"]
+position = Vector3(5.15, 0.5, 0.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallEast2"]
+shape = SubResource("shape_7")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallEast2"]
+mesh = SubResource("mesh_7")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallEast3" type="StaticBody3D" parent="Navigation"]
+position = Vector3(5.15, 2.6, 0.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallEast3"]
+shape = SubResource("shape_8")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallEast3"]
+mesh = SubResource("mesh_8")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallEast4" type="StaticBody3D" parent="Navigation"]
+position = Vector3(5.15, 1.5, 2.55)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallEast4"]
+shape = SubResource("shape_9")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallEast4"]
+mesh = SubResource("mesh_9")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallWest1" type="StaticBody3D" parent="Navigation"]
+position = Vector3(-5.15, 1.5, -1.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallWest1"]
+shape = SubResource("shape_10")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallWest1"]
+mesh = SubResource("mesh_10")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallWest2" type="StaticBody3D" parent="Navigation"]
+position = Vector3(-5.15, 0.5, 1)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallWest2"]
+shape = SubResource("shape_7")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallWest2"]
+mesh = SubResource("mesh_7")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallWest3" type="StaticBody3D" parent="Navigation"]
+position = Vector3(-5.15, 2.6, 1)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallWest3"]
+shape = SubResource("shape_8")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallWest3"]
+mesh = SubResource("mesh_8")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="WallWest4" type="StaticBody3D" parent="Navigation"]
+position = Vector3(-5.15, 1.5, 2.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/WallWest4"]
+shape = SubResource("shape_11")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/WallWest4"]
+mesh = SubResource("mesh_11")
+surface_material_override/0 = SubResource("plaster")
+
+[node name="Table" type="StaticBody3D" parent="Navigation"]
+position = Vector3(-2.2, 0.425, 1)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Table"]
+shape = SubResource("shape_12")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Table"]
+mesh = SubResource("mesh_12")
+surface_material_override/0 = SubResource("wood")
+
+[node name="Crate1" type="StaticBody3D" parent="Navigation"]
+position = Vector3(-4.3, 0.4, 3.2)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Crate1"]
+shape = SubResource("shape_13")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Crate1"]
+mesh = SubResource("mesh_13")
+surface_material_override/0 = SubResource("wood")
+
+[node name="Crate2" type="StaticBody3D" parent="Navigation"]
+position = Vector3(-4.2, 0.35, -3.2)
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Crate2"]
+shape = SubResource("shape_14")
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Crate2"]
+mesh = SubResource("mesh_14")
+surface_material_override/0 = SubResource("wood")
+
+[node name="Roof" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.1, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="./Roof"]
+shape = SubResource("shape_15")
+
+[node name="Mesh" type="MeshInstance3D" parent="./Roof"]
+mesh = SubResource("mesh_15")
+surface_material_override/0 = SubResource("roof")
+
+[node name="FloorPlanks" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, 0)
+mesh = SubResource("mesh_16")
+surface_material_override/0 = SubResource("planks")
+cast_shadow = 0
+
+[node name="Lamp1" type="OmniLight3D" parent="."]
+position = Vector3(-2.6, 2.7, 0)
+light_color = Color(1, 0.82, 0.6, 1)
+light_energy = 1.3
+omni_range = 7.5
+
+[node name="Lamp2" type="OmniLight3D" parent="."]
+position = Vector3(2.6, 2.7, 0)
+light_color = Color(1, 0.82, 0.6, 1)
+light_energy = 1.3
+omni_range = 7.5
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, 1.5)
+
+[node name="Windows" type="Node3D" parent="."]
+
+[node name="North1" type="Node3D" parent="Windows"]
+position = Vector3(-2.5, 0, -4.15)
+rotation = Vector3(0, 0, 0)
+script = ExtResource("2_window")
+sill_height = 1
+opening_width = 1.2
+opening_height = 1.2
+
+[node name="North2" type="Node3D" parent="Windows"]
+position = Vector3(2.5, 0, -4.15)
+rotation = Vector3(0, 0, 0)
+script = ExtResource("2_window")
+sill_height = 1
+opening_width = 1.2
+opening_height = 1.2
+
+[node name="East" type="Node3D" parent="Windows"]
+position = Vector3(5.15, 0, 0.5)
+rotation = Vector3(0, -1.570796, 0)
+script = ExtResource("2_window")
+sill_height = 1
+opening_width = 1.2
+opening_height = 1.2
+
+[node name="West" type="Node3D" parent="Windows"]
+position = Vector3(-5.15, 0, 1)
+rotation = Vector3(0, 1.570796, 0)
+script = ExtResource("2_window")
+sill_height = 1
+opening_width = 1.2
+opening_height = 1.2
+
+[node name="WallBuys" type="Node3D" parent="."]
+
+[node name="BoltRifle" type="Node3D" parent="WallBuys"]
+position = Vector3(-3, 0, 4)
+rotation = Vector3(0, 3.141593, 0)
+script = ExtResource("3_wallbuy")
+title = "Bolt rifle"
+weapon_scene = "res://scenes/items/scout_bolt_rifle.tscn"
+price = 200
+ammo_scene = "res://scenes/items/sniper_magazine.tscn"
+ammo_count = 2
+
+[node name="Shotgun" type="Node3D" parent="WallBuys"]
+position = Vector3(0, 0, 4)
+rotation = Vector3(0, 3.141593, 0)
+script = ExtResource("3_wallbuy")
+title = "Shotgun"
+weapon_scene = "res://scenes/items/shotgun.tscn"
+price = 500
+ammo_scene = "res://scenes/items/shell_box.tscn"
+ammo_count = 1
+
+[node name="Smg" type="Node3D" parent="WallBuys"]
+position = Vector3(3, 0, 4)
+rotation = Vector3(0, 3.141593, 0)
+script = ExtResource("3_wallbuy")
+title = "SMG"
+weapon_scene = "res://scenes/items/smg.tscn"
+price = 1000
+ammo_scene = "res://scenes/items/smg_magazine.tscn"
+ammo_count = 2
+
+[node name="Zombies" type="Node3D" parent="."]
+
+[node name="Corpses" type="Node3D" parent="."]
+
+[node name="Items" type="Node3D" parent="."]
+
+[node name="RoundLabel" type="Label3D" parent="."]
+position = Vector3(0, 2.35, -3.99)
+modulate = Color(0.75, 0.05, 0.03, 1)
+pixel_size = 0.006
+font_size = 160
+outline_size = 0
+text = "1"
+
+[node name="HowTo" type="Label3D" parent="."]
+position = Vector3(-4.99, 1.7, -2.4)
+rotation = Vector3(0, 1.570796, 0)
+pixel_size = 0.003
+font_size = 40
+outline_size = 8
+text = "ZOMBIES
+Keep them out of the room.
+Stand next to a broken window
+to put the boards back (+10).
+Buy weapons and ammo on the wall.
+Headshots pay more."
+
+[node name="ExitPad" parent="." instance=ExtResource("5_pad")]
+position = Vector3(4, 0, -2.8)
+hold_time = 4.0
+title = "EXIT TO SANDBOX"
+
+[connection signal="activated" from="ExitPad" to="." method="exit_to_sandbox"]

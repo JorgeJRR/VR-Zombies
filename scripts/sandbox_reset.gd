@@ -13,6 +13,7 @@ var _records: Array[Dictionary] = []
 
 
 func _ready() -> void:
+	add_to_group("sandbox_reset")
 	var button := LevelBuilder.button(self, Vector3.ZERO, "RESET\nSANDBOX")
 	button.connect("pressed", reset_sandbox)
 	# Wait for the items made in code (gadgets, sandbox extras) before taking stock.

@@ -7,6 +7,37 @@ This fork keeps the VR player, hands, holsters, weapons, ragdolls, the sandbox l
 and fortress defense. The unrelated modes (city, plank, marksman, car, bank chase, flight, boxing,
 SWAT, tank crew and the secret sniper mode) were removed.
 
+## Zombies mode (Nacht)
+
+Go through the **GAME MODES** door in the sandbox and stand on the **ZOMBIES: NACHT** pad for 4 seconds.
+You start in a boarded-up room with a pistol, two magazines and 500 points.
+
+- **Rounds**: zombies spawn outside, walk to the four windows, rip the boards off one at a time and
+  climb in. Each round has more zombies with more health (150 on round 1, +100 per round up to
+  round 9, then +10% per round). From round 3 some of them run, and from round 7 some sprint.
+- **Points**: 10 per hit, 50 per kill, 100 for a headshot kill, 130 for a melee kill.
+  Headshots do 3x damage.
+- **Barricades**: stand next to a broken window, inside the room, to put the boards back one by one
+  (+10 points per board, up to 50 boards a round).
+- **Wall weapons**: on the south wall. Push BUY to get the weapon and its ammo on the shelf below.
+  While you still have that weapon, the button sells ammo for half the price.
+- **Dying** ends the game and takes you back to the sandbox, which is reset. The EXIT pad (back
+  right corner) leaves at any time.
+
+Making maps: open `scenes/nacht.tscn` in the editor. Walls and floor go under `Navigation` (static
+bodies, baked into the zombie navigation when the game starts). Add windows as `Node3D`s with
+`barricade_window.gd` (origin on the floor in the middle of the opening, +Z into the room, optional
+`Spawn` marker child) and wall weapons as `Node3D`s with `wall_buy.gd` (on the wall surface, +Z into
+the room). Set `room_min` / `room_max` on the root to the area the player must stay in.
+
+| Script | What it does |
+| --- | --- |
+| `zombies_mode.gd` | Rounds, points, spawning, repairs, entering and leaving |
+| `zombie.gd` | The zombie: walk to its window, tear boards, climb in, chase and swing |
+| `barricade_window.gd` | A window with boards that zombies tear off and you rebuild |
+| `wall_buy.gd` | A weapon bought off the wall, then its ammo |
+| `tools/zombies_smoke_test.gd` | Plays a short game headless and checks the rules. Run: `godot --headless --path . -s res://tools/zombies_smoke_test.gd -- --pc` |
+
 The rest of this README comes from the original project.
 
 A VR sandbox with gesture movement, real reloading, ammo you find around the map, holsters, a bandolier, a shooting range, explosive barrels, ragdolls and a survival mode with enemies, a shop and helpers. No add-ons needed. Without a headset it runs in PC mode (keyboard and mouse).

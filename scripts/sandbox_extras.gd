@@ -1,6 +1,6 @@
 extends Node3D
 ## Extra things in the sandbox, built in code when the game starts:
-## - GAME MODES: pad for Fortress Defense (the survival pad is in main.tscn).
+## - GAME MODES: pads for Zombies and Fortress Defense (the survival pad is in main.tscn).
 ## - GADGETS table: grappling guns, riot shield, medkits, rangefinder.
 ## - GRAPPLE PARK (back left corner): tall pillars, a beam to swing under, a high platform
 ##   and a jump pad that throws you up onto it.
@@ -68,6 +68,12 @@ const HALL_SOUTH_Z := HALL_DOOR_Z + 2.9
 func _build_mode_pads() -> void:
 	_build_mode_hall()
 	# North row (the survival pad from main.tscn takes the first spot).
+	# North row (the survival pad from main.tscn takes the first spot).
+	var north := [
+		{"title": "ZOMBIES: NACHT", "group": "zombies_mode", "info": "Board up the windows, survive the rounds"},
+	]
+	for i in north.size():
+		_mode_pad(north[i], Vector3(HALL_PAD_X[i + 1], 0.0, HALL_NORTH_Z), true)
 	# South row.
 	var south := [
 		{"title": "FORTRESS", "group": "fortress_defense", "info": "Defend against zombies"},

@@ -71,6 +71,7 @@
 [ext_resource type="PackedScene" path="res://scenes/items/scope_8x.tscn" id="x_scope_8x"]
 [ext_resource type="Script" path="res://scripts/sandbox_extras.gd" id="x_extras"]
 [ext_resource type="Script" path="res://scripts/fortress_defense.gd" id="x_fortress_defense"]
+[ext_resource type="PackedScene" path="res://scenes/nacht.tscn" id="x_nacht"]
 [ext_resource type="Script" path="res://scripts/sandbox_reset.gd" id="x_sandbox_reset"]
 [ext_resource type="Script" path="res://scripts/sandbox_architecture.gd" id="x_sandbox_architecture"]
 [ext_resource type="Script" path="res://scripts/lobby_music.gd" id="x_lobby_music"]
@@ -789,6 +790,9 @@ script = ExtResource("x_extras")
 
 [node name="FortressDefense" type="Node3D" parent="."]
 script = ExtResource("x_fortress_defense")
+
+[node name="Nacht" parent="." instance=ExtResource("x_nacht")]
+position = Vector3(-400, 0, 0)
 
 [node name="SandboxReset" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, -3.8)

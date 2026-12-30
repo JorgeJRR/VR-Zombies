@@ -112,12 +112,13 @@ func _setup_audio() -> void:
 	print("Sounds generated in %d ms." % (Time.get_ticks_msec() - started))
 
 
-## Dying outside survival mode (grenades, barrels): respawn after a moment.
-## Survival mode handles its own deaths.
+## Dying outside survival and zombies modes (grenades, barrels): respawn after a moment.
+## Those modes handle their own deaths.
 func _on_player_died() -> void:
-	for mode in get_tree().get_nodes_in_group("survival"):
-		if mode.get("active"):
-			return
+	for group: String in ["survival", "zombies_mode"]:
+		for mode in get_tree().get_nodes_in_group(group):
+			if mode.get("active"):
+				return
 	await get_tree().create_timer(2.0).timeout
 	player.full_heal()
 	player.respawn()
