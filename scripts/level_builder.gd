@@ -8,6 +8,7 @@ const BUTTON := preload("res://scenes/props/reset_button.tscn")
 const TABLE := preload("res://scenes/props/table.tscn")
 
 static var _grid_shader: Shader
+static var _texture_materials := {}
 
 
 ## The grid look used everywhere in the game.
@@ -34,6 +35,26 @@ static func color_material(color: Color, roughness := 0.7, glow := 0.0) -> Stand
 		material.emission_enabled = true
 		material.emission = Color(color.r, color.g, color.b)
 		material.emission_energy_multiplier = glow
+	return material
+
+
+## A material from the ambientCG textures in textures/ambientcg (for example "Planks037A"),
+## mapped by position (triplanar) so it tiles on any box. `meters` is how big one tile is.
+## Materials are shared, so don't change the one you get.
+static func texture_material(texture: String, meters := 1.0, tint := Color.WHITE) -> StandardMaterial3D:
+	var key := "%s/%s/%s" % [texture, meters, tint]
+	if _texture_materials.has(key):
+		return _texture_materials[key]
+	var base := "res://textures/ambientcg/%s_" % texture
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = load(base + "Color.jpg") as Texture2D
+	material.albedo_color = tint
+	material.normal_enabled = true
+	material.normal_texture = load(base + "NormalGL.jpg") as Texture2D
+	material.roughness_texture = load(base + "Roughness.jpg") as Texture2D
+	material.uv1_triplanar = true
+	material.uv1_scale = Vector3.ONE / meters
+	_texture_materials[key] = material
 	return material
 
 

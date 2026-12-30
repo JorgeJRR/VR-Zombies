@@ -17,12 +17,11 @@ extends Node3D
 ##   PlayerSpawn (Marker3D), Windows (BarricadeWindow children), WallBuys (WallBuy children),
 ##   Zombies, Corpses, Items (empty Node3Ds), RoundLabel (Label3D).
 
-const RAGDOLL_SCENE := preload("res://scenes/props/ragdoll.tscn")
 const START_WEAPON := "res://scenes/items/pistol.tscn"
 const START_AMMO := "res://scenes/items/magazine.tscn"
 const MAX_GUNS := 2
-const MAX_CORPSES := 6
-const CORPSE_TIME := 12.0
+## Dead zombies lying around at once (each one is removed after Zombie.BODY_TIME anyway).
+const MAX_BODIES := 8
 ## Zombies per round for a single player, rounds 1 to 9 (later rounds use a formula).
 const EARLY_ROUND_COUNTS := [6, 8, 13, 18, 24, 27, 28, 28, 29]
 const POINTS_HIT := 10
@@ -224,23 +223,13 @@ func zombie_hurt(_zombie: Zombie) -> void:
 	_update_hud()
 
 
-func spawn_corpse(where: Transform3D, color: Color, hit_position: Vector3, direction: Vector3, force: float) -> void:
-	var ragdoll := RAGDOLL_SCENE.instantiate() as Ragdoll
-	ragdoll.body_color = color
-	ragdoll.start_limp = true
-	ragdoll.in_reset_group = false
-	# Ragdolls face +Z, zombies face -Z.
-	var turned := Transform3D(where.basis.orthonormalized() * Basis(Vector3.UP, PI), where.origin)
-	ragdoll.transform = corpses_root.global_transform.affine_inverse() * turned
-	corpses_root.add_child(ragdoll)
-	if direction != Vector3.ZERO:
-		ragdoll.hit_nearest(hit_position, direction, force)
-	while corpses_root.get_child_count() > MAX_CORPSES:
+## A zombie died: it plays its death animation among the bodies and no longer counts as alive.
+func add_body(zombie: Zombie) -> void:
+	zombie.reparent.call_deferred(corpses_root)
+	while corpses_root.get_child_count() >= MAX_BODIES:
 		var oldest := corpses_root.get_child(0)
 		corpses_root.remove_child(oldest)
 		oldest.queue_free()
-	# A bound method (not a lambda) so the connection goes away if the corpse is cleared first.
-	get_tree().create_timer(CORPSE_TIME).timeout.connect(ragdoll.queue_free)
 
 
 # --- Rounds ---

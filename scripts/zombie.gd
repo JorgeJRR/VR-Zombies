@@ -19,6 +19,28 @@ const CLIMB_TIME := 1.1
 const QUEUE_SPACING := 1.1
 ## If a zombie makes no progress for this long outside, it's put at its window.
 const STUCK_TIME := 25.0
+## How long a dead zombie lies there before it's removed.
+const BODY_TIME := 4.0
+## Quaternius zombies (see CREDITS.md) and how high their head bone is at scale 1.
+const MODELS := [
+	{"scene": preload("res://models/zombies/zombie_basic.glb"), "head_bone_height": 0.917},
+	{"scene": preload("res://models/zombies/zombie_chubby.glb"), "head_bone_height": 1.408},
+	{"scene": preload("res://models/zombies/zombie_arm.glb"), "head_bone_height": 1.127},
+]
+const ANIM_WALK := ["CharacterArmature|Walk"]
+const ANIM_RUN := ["CharacterArmature|Run", "CharacterArmature|Walk"]
+const ANIM_IDLE := ["CharacterArmature|Idle"]
+const ANIM_ATTACK := ["CharacterArmature|Punch", "CharacterArmature|Run_Attack", "CharacterArmature|Idle_Attack"]
+const ANIM_HIT := ["CharacterArmature|HitReact"]
+const ANIM_DEATH := ["CharacterArmature|Death"]
+const ANIM_CLIMB := ["CharacterArmature|Jump_Idle", "CharacterArmature|Walk"]
+## Ground speed (m/s) the walk and run animations look right at.
+const WALK_ANIM_SPEED := 1.1
+const RUN_ANIM_SPEED := 3.0
+## audio/zombies/zombie-1.ogg ... zombie-24.ogg
+const SOUND_COUNT := 24
+
+static var _sound_cache: Array[AudioStream] = []
 
 var mode: ZombiesMode = null
 var window: BarricadeWindow = null
@@ -28,7 +50,6 @@ var move_speed := 1.1
 var attack_damage := 40.0
 var attack_interval := 1.1
 var tear_interval := 1.2
-var tint := Color(0.42, 0.47, 0.36)
 var dead := false
 
 var _state := "approach"
@@ -42,11 +63,11 @@ var _agent: NavigationAgent3D
 var _last_nav_target := Vector3(INF, INF, INF)
 
 var _model: Node3D
-var _arms: Array[Node3D] = []
-var _legs: Array[Node3D] = []
-var _walk_phase := 0.0
+var _anim: AnimationPlayer
 var _swipe := 0.0
+var _swipe_started := false
 var _flinch := 0.0
+var _groan_clock := randf_range(0.5, 4.0)
 
 
 func _ready() -> void:
@@ -105,11 +126,11 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_animate(delta, move.length_squared() > 0.01)
 	if global_position.y < -10.0:
-		_die(false, false, global_position, Vector3.ZERO, 0.0, false)
+		_die(false, false, false)
 
 
 ## Called by guns, melee weapons and explosions.
-func take_damage(amount: float, hit_position: Vector3, direction: Vector3, force: float, source: Node3D = null) -> void:
+func take_damage(amount: float, hit_position: Vector3, _direction: Vector3, _force: float, source: Node3D = null) -> void:
 	if dead:
 		return
 	var head := global_position + Vector3(0, HEAD_HEIGHT, 0)
@@ -120,7 +141,7 @@ func take_damage(amount: float, hit_position: Vector3, direction: Vector3, force
 	if health <= 0.0:
 		if headshot:
 			Sfx.play_at_position(self, head, Sfx.ding(), -2.0, 0.05)
-		_die(headshot, melee, hit_position, direction, force, true)
+		_die(headshot, melee, true)
 	elif mode:
 		mode.zombie_hurt(self)
 
@@ -129,7 +150,7 @@ func is_climbing() -> bool:
 	return _state == "climb"
 
 
-func _die(headshot: bool, melee: bool, hit_position: Vector3, direction: Vector3, force: float, pays: bool) -> void:
+func _die(headshot: bool, melee: bool, pays: bool) -> void:
 	if dead:
 		return
 	dead = true
@@ -137,9 +158,17 @@ func _die(headshot: bool, melee: bool, hit_position: Vector3, direction: Vector3
 		window.occupant = null
 	if pays:
 		died.emit(self, headshot, melee)
+	# Bullets pass through the body while it falls; the mode stops counting it as alive.
+	collision_layer = 0
+	collision_mask = 1
+	_play_sound(2.0)
 	if mode:
-		mode.spawn_corpse(global_transform, tint, hit_position, direction, force * 3.0 + 6.0)
-	queue_free()
+		mode.add_body(self)
+	if _anim and not _anim_name(ANIM_DEATH).is_empty():
+		_play(ANIM_DEATH, 1.2, true)
+		get_tree().create_timer(BODY_TIME).timeout.connect(queue_free)
+	else:
+		queue_free()
 
 
 # --- Outside: walk to the window, wait in line, tear the boards off ---
@@ -178,7 +207,7 @@ func _tear_update(delta: float) -> void:
 	_tear_clock -= delta
 	if _tear_clock <= 0.0:
 		_tear_clock = tear_interval
-		_swipe = 1.0
+		_start_swipe()
 		window.tear_board()
 
 
@@ -214,7 +243,8 @@ func _chase_update() -> Vector3:
 			_attack_clock = attack_interval * 0.5
 		if _attack_clock <= 0.0:
 			_attack_clock = attack_interval
-			_swipe = 1.0
+			_start_swipe()
+			_play_sound(0.0)
 			var aim := target.global_position + Vector3(0, 1.3, 0)
 			target.call("take_damage", attack_damage, aim, to.normalized(), 4.0, self)
 			Sfx.play_at_position(self, aim, Sfx.impact_flesh(), 0.0, 0.1)
@@ -250,72 +280,93 @@ func _face(point: Vector3) -> void:
 	rotation.y = lerp_angle(rotation.y, yaw, 1.0 - exp(-10.0 * get_physics_process_delta_time()))
 
 
+func _start_swipe() -> void:
+	_swipe = 1.0
+	_swipe_started = true
+
+
 func _set_state(state: String) -> void:
 	_state = state
 	_state_time = 0.0
 
 
-# --- Model ---
+# --- Model, animation and sound ---
 
 func _animate(delta: float, moving: bool) -> void:
-	if moving:
-		_walk_phase += delta * (5.0 + move_speed * 2.5)
-	var swing := sin(_walk_phase) * (0.5 if moving else 0.0)
-	for i in _legs.size():
-		_legs[i].rotation.x = swing * (1.0 if i == 0 else -1.0)
-	# Arms reach forward, sway while walking and swipe down to attack or tear.
-	for i in _arms.size():
-		var sway := sin(_walk_phase * 0.5 + i * 1.7) * 0.12
-		_arms[i].rotation.x = deg_to_rad(-80.0) + sway + _swipe * (1.1 if i == 0 else 0.7)
-	_model.rotation.x = -_flinch * 0.2
+	_groan_clock -= delta
+	if _groan_clock <= 0.0:
+		_groan_clock = randf_range(3.0, 8.0)
+		_play_sound(randf_range(-6.0, -2.0))
+	if _anim == null:
+		return
+	if _swipe > 0.0 and _swipe_started:
+		_swipe_started = false
+		_play(ANIM_ATTACK, 1.4, true)
+		return
+	if _anim.current_animation == _anim_name(ANIM_ATTACK) and _anim.is_playing():
+		return
+	if _flinch > 0.8 and _anim.current_animation != _anim_name(ANIM_HIT):
+		_play(ANIM_HIT, 1.5, true)
+		return
+	if _anim.current_animation == _anim_name(ANIM_HIT) and _anim.is_playing():
+		return
+	if _state == "climb":
+		_play(ANIM_CLIMB, 1.2)
+	elif moving:
+		# Match the leg speed to how fast it really moves.
+		if move_speed > 1.8:
+			_play(ANIM_RUN, move_speed / RUN_ANIM_SPEED)
+		else:
+			_play(ANIM_WALK, move_speed / WALK_ANIM_SPEED)
+	else:
+		_play(ANIM_IDLE, 1.0)
+
+
+func _play(names: Array, speed := 1.0, restart := false) -> void:
+	var animation := _anim_name(names)
+	if animation.is_empty():
+		return
+	if restart or _anim.current_animation != animation:
+		_anim.play(animation, 0.15)
+		if restart:
+			_anim.seek(0.0, true)
+	_anim.speed_scale = speed
+
+
+## The first of `names` this model has (not every zombie has every animation).
+func _anim_name(names: Array) -> String:
+	for animation: String in names:
+		if _anim.has_animation(animation):
+			return animation
+	return ""
 
 
 func _build_model() -> void:
-	_model = Node3D.new()
+	var pick: Dictionary = MODELS.pick_random()
+	_model = (pick.scene as PackedScene).instantiate() as Node3D
 	_model.name = "ZombieModel"
+	# Scale so the head lands where the head hit box is. The models face +Z, zombies face -Z.
+	_model.scale = Vector3.ONE * (HEAD_HEIGHT - 0.14) / float(pick.head_bone_height)
+	_model.rotation.y = PI
 	add_child(_model)
-	var skin := StandardMaterial3D.new()
-	skin.albedo_color = tint.lerp(Color(randf(), randf(), randf()), 0.08)
-	skin.roughness = 0.95
-	var cloth := StandardMaterial3D.new()
-	cloth.albedo_color = Color(0.22, 0.2, 0.17).lerp(Color(0.3, 0.27, 0.22), randf())
-	cloth.roughness = 1.0
-	_box(_model, Vector3(0.44, 0.6, 0.26), Vector3(0, 1.18, 0), cloth)
-	_box(_model, Vector3(0.12, 0.12, 0.12), Vector3(0, 1.5, 0), skin)
-	var head := MeshInstance3D.new()
-	var head_mesh := SphereMesh.new()
-	head_mesh.radius = HEAD_RADIUS
-	head_mesh.height = HEAD_RADIUS * 2.2
-	head.mesh = head_mesh
-	head.material_override = skin
-	head.position = Vector3(0, HEAD_HEIGHT, 0)
-	_model.add_child(head)
-	var eyes := StandardMaterial3D.new()
-	eyes.albedo_color = Color(1.0, 0.55, 0.1)
-	eyes.emission_enabled = true
-	eyes.emission = Color(1.0, 0.45, 0.05)
-	eyes.emission_energy_multiplier = 2.0
-	for side in [-1.0, 1.0]:
-		_box(head, Vector3(0.04, 0.025, 0.02), Vector3(side * 0.055, 0.03, -0.15), eyes)
-	for side in [-1.0, 1.0]:
-		var leg := Node3D.new()
-		leg.position = Vector3(side * 0.12, 0.88, 0)
-		_model.add_child(leg)
-		_box(leg, Vector3(0.15, 0.86, 0.17), Vector3(0, -0.43, 0), cloth)
-		_legs.append(leg)
-		var arm := Node3D.new()
-		arm.position = Vector3(side * 0.28, 1.42, 0)
-		_model.add_child(arm)
-		_box(arm, Vector3(0.11, 0.62, 0.11), Vector3(0, -0.31, 0), skin)
-		_arms.append(arm)
+	var players := _model.find_children("*", "AnimationPlayer", true, false)
+	if players.is_empty():
+		return
+	_anim = players[0] as AnimationPlayer
+	for names in [ANIM_WALK, ANIM_RUN, ANIM_IDLE]:
+		var animation := _anim_name(names)
+		if not animation.is_empty():
+			_anim.get_animation(animation).loop_mode = Animation.LOOP_LINEAR
+	_play(ANIM_IDLE)
+	_anim.seek(randf() * 0.5, true)
 
 
-func _box(parent: Node3D, size: Vector3, pos: Vector3, material: Material) -> void:
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	var instance := MeshInstance3D.new()
-	instance.mesh = mesh
-	instance.material_override = material
-	instance.position = pos
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	parent.add_child(instance)
+static func _sounds() -> Array[AudioStream]:
+	if _sound_cache.is_empty():
+		for i in range(1, SOUND_COUNT + 1):
+			_sound_cache.append(load("res://audio/zombies/zombie-%d.ogg" % i) as AudioStream)
+	return _sound_cache
+
+
+func _play_sound(volume_db: float) -> void:
+	Sfx.play_at(self, _sounds().pick_random(), volume_db, 0.12)

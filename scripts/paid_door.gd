@@ -12,6 +12,8 @@ extends Node3D
 @export var opens_zone := 1
 @export var opening_width := 1.4
 @export var opening_height := 2.2
+## The buttons sit on both faces of the wall.
+@export var wall_thickness := 0.4
 
 var is_open := false
 
@@ -81,7 +83,7 @@ func _build_debris() -> void:
 	_blocker = StaticBody3D.new()
 	_blocker.name = "Blocker"
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(opening_width, opening_height, 0.5)
+	shape.size = Vector3(opening_width, opening_height, wall_thickness + 0.1)
 	var collision := CollisionShape3D.new()
 	collision.shape = shape
 	collision.position.y = opening_height * 0.5
@@ -92,8 +94,8 @@ func _build_debris() -> void:
 	_debris = Node3D.new()
 	_debris.name = "Debris"
 	add_child(_debris)
-	var wood := LevelBuilder.color_material(Color(0.38, 0.27, 0.17), 0.9)
-	var dark := LevelBuilder.color_material(Color(0.26, 0.19, 0.12), 0.95)
+	var wood := LevelBuilder.texture_material("Planks037A", 0.8)
+	var dark := LevelBuilder.texture_material("Planks037A", 0.8, Color(0.6, 0.55, 0.5))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(name)
 	var w := opening_width
@@ -110,7 +112,7 @@ func _build_debris() -> void:
 func _build_buttons() -> void:
 	for side in [1.0, -1.0]:
 		var holder := Node3D.new()
-		holder.position = Vector3(opening_width * 0.5 + 0.35, 0.0, side * 0.16)
+		holder.position = Vector3(opening_width * 0.5 + 0.35, 0.0, side * (wall_thickness * 0.5 + 0.01))
 		if side < 0.0:
 			holder.rotation.y = PI
 			holder.position.x = -holder.position.x

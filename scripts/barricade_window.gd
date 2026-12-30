@@ -22,6 +22,8 @@ const PLAYER_BARRIER_LAYER := 512
 @export var stand_distance := 0.85
 ## Zombies only come through this window once its zone is open (0 = the starting room).
 @export var zone := 0
+## The boards are nailed on the inside face of the wall.
+@export var wall_thickness := 0.4
 
 var boards := 0
 ## The zombie working on this window (others wait behind it).
@@ -119,7 +121,7 @@ func _build_player_barrier() -> void:
 	body.collision_layer = PLAYER_BARRIER_LAYER
 	body.collision_mask = 0
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(opening_width, opening_height, 0.3)
+	shape.size = Vector3(opening_width, opening_height, wall_thickness)
 	var collision := CollisionShape3D.new()
 	collision.shape = shape
 	collision.position.y = sill_height + opening_height * 0.5
@@ -128,9 +130,7 @@ func _build_player_barrier() -> void:
 
 
 func _build_boards() -> void:
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color(0.42, 0.3, 0.18)
-	wood.roughness = 0.9
+	var wood := LevelBuilder.texture_material("Planks037A", 0.8)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(name)
 	for i in max_boards:
@@ -143,7 +143,7 @@ func _build_boards() -> void:
 		# Spread over the opening, crossed at different angles, on the inside of the wall.
 		var height := sill_height + (i + 0.5) / max_boards * opening_height
 		var tilt := rng.randf_range(-0.35, 0.35)
-		var rest := Transform3D(Basis(Vector3.FORWARD, tilt), Vector3(0, height, 0.2 + i * 0.005))
+		var rest := Transform3D(Basis(Vector3.FORWARD, tilt), Vector3(0, height, wall_thickness * 0.5 + 0.03 + i * 0.005))
 		board.transform = rest
 		add_child(board)
 		_board_nodes.append(board)
