@@ -263,7 +263,7 @@ PC mode starts automatically when no headset is found. To force it with a headse
 | `sandbox_architecture.gd`, `lobby_music.gd` | Lobby building (foyer, hall, six rooms, jukebox), courtyard and the lobby music playlist |
 | `bolt_action.gd`, `ragdoll_part.gd` | Bolt-action rifles; ragdoll body parts that pass hits to `ragdoll.gd` |
 
-Physics layers: 1 world, 2 player, 3 items, 4 ragdoll, 5 enemies, 6 hand poke, 7 interact (buttons), 8 helpers, 9 enemy-only barrier.
+Physics layers: 1 world, 2 player, 3 items, 4 ragdoll, 5 enemies, 6 hand poke, 7 interact (buttons), 8 helpers, 9 enemy-only barrier, 10 player-only barrier (window openings: stops the player, not bullets or zombies).
 
 ## Tuning
 

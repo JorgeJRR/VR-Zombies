@@ -33,6 +33,15 @@ func _run() -> void:
 	await _seconds(6.0)
 	_check("round 1 started", mode.state == "round" and mode.round_number == 1)
 
+	# Window openings stop the player but not bullets.
+	var north1 := mode.get_node("Windows/North1") as BarricadeWindow
+	var at_window := Transform3D(Basis.IDENTITY, north1.inside_point() + Vector3(0, 0.05, 0))
+	_check("the player can't climb out of a window", player.test_move(at_window, -north1.inward() * 2.0))
+	var eye := north1.inside_point() + Vector3(0, 1.6, 0)
+	var ray := PhysicsRayQueryParameters3D.create(eye, eye - north1.inward() * 3.0, 1 | 4 | 8 | 16)
+	_check("bullets fly through a window", player.get_world_3d().direct_space_state.intersect_ray(ray).is_empty())
+	_check("only the starting room's windows are open", not mode.is_zone_open(1))
+
 	# Keep the player safe in the middle while the zombies break in.
 	var torn := false
 	var climbed := false
@@ -72,6 +81,36 @@ func _run() -> void:
 	await _seconds(0.2)
 	_check("buying again sells ammo for 250", mode.points == 1250)
 
+	# Two guns at most: a third one replaces the gun in your hand.
+	mode.points = 5000
+	var smg := mode.get_node("WallBuys/Smg") as WallBuy
+	var pistol := player.right_hand.held
+	_check("two guns owned (pistol and shotgun)", mode.owned_guns.size() == 2 and mode.owns(pistol))
+	smg._on_pressed()
+	await _seconds(0.2)
+	_check("buying a third gun replaces the pistol in your hand", not mode.owns(pistol) and mode.owned_guns.size() == 2)
+	_check("the new gun is in your hand", player.right_hand.held == smg._weapon)
+	_check("the shotgun is still yours", shotgun._owns_weapon())
+
+	# Clear the debris to open the second room.
+	var door := mode.get_node("Navigation/Debris") as PaidDoor
+	var from_b := mode.to_global(Vector3(9.0, 0.0, 0.0))
+	var to_a := mode.to_global(Vector3(0.0, 0.0, 1.5))
+	var map := mode.nav_region.get_navigation_map()
+	var path_before := NavigationServer3D.map_get_path(map, from_b, to_a, true)
+	var reaches_before := not path_before.is_empty() and path_before[-1].distance_to(to_a) < 0.6
+	var door_points := mode.points
+	door._on_pressed()
+	await _seconds(0.5)
+	while mode.nav_region.is_baking():
+		await physics_frame
+	await _seconds(0.2)
+	var path_after := NavigationServer3D.map_get_path(map, from_b, to_a, true)
+	var reaches_after := not path_after.is_empty() and path_after[-1].distance_to(to_a) < 0.6
+	_check("clearing the debris costs 750", door_points - mode.points == 750)
+	_check("clearing the debris opens zone 1", door.is_open and mode.is_zone_open(1))
+	_check("zombies can't walk between the rooms before, can after", not reaches_before and reaches_after)
+
 	# Stand at a broken window and rebuild it.
 	var window := mode.get_node("Windows/North1") as BarricadeWindow
 	for i in 3:
@@ -95,6 +134,7 @@ func _run() -> void:
 	await _seconds(6.0)
 	_check("after dying you're back in the sandbox", not mode.active and player.global_position.length() < 30.0)
 	_check("the map is cleared", mode.zombies_root.get_child_count() == 0 and mode.items_root.get_child_count() == 0)
+	_check("the debris is back", not door.is_open and not mode.is_zone_open(1))
 
 	print("ZOMBIES done, %d failures" % _failures)
 	quit(1 if _failures > 0 else 0)

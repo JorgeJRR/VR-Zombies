@@ -7,16 +7,20 @@ extends Node3D
 ##   with more health, and later rounds bring runners and sprinters.
 ## - Points: 10 per hit, 50 per kill, 100 for a headshot kill, 130 for a melee kill and
 ##   10 per board you put back (stand next to a broken window, inside).
-## - Spend points on the wall weapons. Dying ends the game and sends you back to the sandbox.
+## - Spend points on the wall weapons and on debris (PaidDoor) that opens more of the map.
+##   You carry at most MAX_GUNS guns: buying another swaps out the one in your hand.
+## - Dying ends the game and sends you back to the sandbox.
 ##
 ## Map scene layout (all built in the editor):
-##   Navigation (NavigationRegion3D): floor and walls, baked when the game starts.
+##   Navigation (NavigationRegion3D): floor, walls and PaidDoors, baked when the game starts and
+##   again when a door opens.
 ##   PlayerSpawn (Marker3D), Windows (BarricadeWindow children), WallBuys (WallBuy children),
 ##   Zombies, Corpses, Items (empty Node3Ds), RoundLabel (Label3D).
 
 const RAGDOLL_SCENE := preload("res://scenes/props/ragdoll.tscn")
 const START_WEAPON := "res://scenes/items/pistol.tscn"
 const START_AMMO := "res://scenes/items/magazine.tscn"
+const MAX_GUNS := 2
 const MAX_CORPSES := 6
 const CORPSE_TIME := 12.0
 ## Zombies per round for a single player, rounds 1 to 9 (later rounds use a formula).
@@ -38,9 +42,6 @@ const MAP_RADIUS := 60.0
 @export var max_alive := 14
 ## Seconds between rounds.
 @export var round_break := 10.0
-## The room the player must stay in, in this node's local coordinates.
-@export var room_min := Vector3(-4.7, -1.0, -3.7)
-@export var room_max := Vector3(4.7, 4.0, 3.7)
 
 @onready var nav_region: NavigationRegion3D = $Navigation
 @onready var player_spawn: Marker3D = $PlayerSpawn
@@ -58,6 +59,10 @@ var state := "idle"
 var round_number := 0
 var points := 0
 var kills := 0
+## The guns you own, oldest first (see give_weapon).
+var owned_guns: Array[Grabbable] = []
+
+var _open_zones := {0: true}
 
 var _to_spawn := 0
 var _spawn_timer := 0.0
@@ -103,6 +108,7 @@ func enter(who: XRPlayer) -> void:
 	if not player.died.is_connected(_on_player_died):
 		player.died.connect(_on_player_died)
 	_give_start_loadout()
+	_rebake_navigation()
 	_start_break(5.0)
 	show_message("Hold them off as long as you can.", 5.0)
 
@@ -128,7 +134,7 @@ func exit_to_sandbox() -> void:
 func _give_start_loadout() -> void:
 	var pistol := (load(START_WEAPON) as PackedScene).instantiate() as Grabbable
 	pistol.set("start_chambered", true)
-	add_item(pistol, player.right_hand.global_transform)
+	give_weapon(pistol, player.right_hand.global_transform)
 	LevelBuilder.give(player, pistol, player.right_hand)
 	for slot in ["LeftHip", "Chest"]:
 		var magazine := (load(START_AMMO) as PackedScene).instantiate() as Grabbable
@@ -170,6 +176,43 @@ func add_item(item: Grabbable, where: Transform3D) -> void:
 		item.reparent(items_root)
 
 
+## Adds a gun you now own at `where`. If you already have MAX_GUNS, the gun in your hand
+## (or else the oldest one) is taken away and the new one goes into that hand.
+func give_weapon(gun: Grabbable, where: Transform3D) -> void:
+	owned_guns = owned_guns.filter(owns)
+	var hand: VRHand = null
+	if owned_guns.size() >= MAX_GUNS:
+		var replaced := owned_guns[0]
+		for held_hand: VRHand in [player.right_hand, player.left_hand]:
+			if held_hand.held in owned_guns:
+				replaced = held_hand.held
+				hand = held_hand
+				break
+		owned_guns.erase(replaced)
+		replaced.consume()
+	add_item(gun, where)
+	owned_guns.append(gun)
+	if hand:
+		LevelBuilder.give(player, gun, hand)
+	get_tree().call_group("wall_buy", "refresh")
+	_update_hud()
+
+
+## Untyped on purpose: it's asked about guns that may already be freed.
+func owns(item: Variant) -> bool:
+	return is_instance_valid(item) and not (item as Node).is_queued_for_deletion() and item in owned_guns
+
+
+## Called by a PaidDoor once it's cleared.
+func open_zone(zone: int) -> void:
+	_open_zones[zone] = true
+	_rebake_navigation()
+
+
+func is_zone_open(zone: int) -> bool:
+	return _open_zones.has(zone)
+
+
 func show_message(text: String, seconds: float) -> void:
 	_message = text
 	_message_time = seconds
@@ -196,9 +239,8 @@ func spawn_corpse(where: Transform3D, color: Color, hit_position: Vector3, direc
 		var oldest := corpses_root.get_child(0)
 		corpses_root.remove_child(oldest)
 		oldest.queue_free()
-	get_tree().create_timer(CORPSE_TIME).timeout.connect(func() -> void:
-		if is_instance_valid(ragdoll):
-			ragdoll.queue_free())
+	# A bound method (not a lambda) so the connection goes away if the corpse is cleared first.
+	get_tree().create_timer(CORPSE_TIME).timeout.connect(ragdoll.queue_free)
 
 
 # --- Rounds ---
@@ -257,7 +299,6 @@ func _physics_process(delta: float) -> void:
 				Sfx.play_at(round_label, Sfx.ding(), 4.0)
 				_start_break(round_break)
 	if state != "dead":
-		_keep_player_inside()
 		_update_repair(delta)
 	_hud_timer -= delta
 	if _hud_timer <= 0.0:
@@ -270,7 +311,7 @@ func _zombies_alive() -> int:
 
 
 func _spawn_zombie() -> void:
-	var windows := windows_root.get_children()
+	var windows := windows_root.get_children().filter(func(window: BarricadeWindow) -> bool: return is_zone_open(window.zone))
 	if windows.is_empty():
 		return
 	var window := windows.pick_random() as BarricadeWindow
@@ -331,19 +372,12 @@ func _update_repair(delta: float) -> void:
 		return
 
 
-## The windows have no walls the player bumps into (bullets must pass through them), so the
-## player is put back if they climb out.
-func _keep_player_inside() -> void:
-	if player == null:
-		return
-	var local := to_local(player.global_position)
-	var clamped := local.clamp(room_min, room_max)
-	if not clamped.is_equal_approx(local):
-		# Keep facing where the headset looks, so the view doesn't turn.
-		var facing := -player.camera.global_basis.z
-		facing.y = 0.0
-		var basis := Basis.looking_at(facing.normalized()) if facing.length_squared() > 0.001 else Basis.IDENTITY
-		player.teleport(Transform3D(basis, to_global(clamped)))
+## Rebakes the zombie navigation on the next frame, once removed debris is gone.
+func _rebake_navigation() -> void:
+	await get_tree().process_frame
+	while nav_region.is_baking():
+		await nav_region.bake_finished
+	nav_region.bake_navigation_mesh(true)
 
 
 func _on_player_died() -> void:
@@ -375,7 +409,10 @@ func _clear_map() -> void:
 				(child as Grabbable).consume()
 	for window: BarricadeWindow in windows_root.get_children():
 		window.reset()
+	owned_guns.clear()
+	_open_zones = {0: true}
 	get_tree().call_group("wall_buy", "reset")
+	get_tree().call_group("paid_door", "reset")
 	round_label.text = ""
 	_to_spawn = 0
 
@@ -393,4 +430,5 @@ func _update_hud() -> void:
 			line = "GAME OVER"
 	if _message_time > 0.0:
 		line = _message
-	player.set_status("HP %d   Points %d\n%s" % [ceili(player.health), points, line])
+	var guns := owned_guns.filter(owns).size()
+	player.set_status("HP %d   Points %d   Guns %d/%d\n%s" % [ceili(player.health), points, guns, MAX_GUNS, line])

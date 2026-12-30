@@ -6,8 +6,12 @@ extends Node3D
 ## local +Z points into the room. The boards are built in code. Zombies stand at outside_point(),
 ## tear the boards off one at a time and climb over the sill to inside_point().
 ## Stand next to it on the inside to put the boards back (the mode pays for each board).
+## An invisible barrier on the player_barrier layer fills the opening: it stops the player but
+## not bullets or zombies.
 ##
 ## Optional child Marker3D named "Spawn": where its zombies appear. Otherwise 8 m outside.
+
+const PLAYER_BARRIER_LAYER := 512
 
 @export var max_boards := 6
 ## Height of the bottom of the opening above the floor.
@@ -16,6 +20,8 @@ extends Node3D
 @export var opening_height := 1.2
 ## How far the stand points are from the middle of the wall.
 @export var stand_distance := 0.85
+## Zombies only come through this window once its zone is open (0 = the starting room).
+@export var zone := 0
 
 var boards := 0
 ## The zombie working on this window (others wait behind it).
@@ -29,6 +35,7 @@ var _tweens := {}
 func _ready() -> void:
 	add_to_group("barricade_window")
 	_build_boards()
+	_build_player_barrier()
 	reset()
 
 
@@ -104,6 +111,20 @@ func _stop_tween(index: int) -> void:
 	if tween and tween.is_valid():
 		tween.kill()
 	_tweens.erase(index)
+
+
+func _build_player_barrier() -> void:
+	var body := StaticBody3D.new()
+	body.name = "PlayerBarrier"
+	body.collision_layer = PLAYER_BARRIER_LAYER
+	body.collision_mask = 0
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(opening_width, opening_height, 0.3)
+	var collision := CollisionShape3D.new()
+	collision.shape = shape
+	collision.position.y = sill_height + opening_height * 0.5
+	body.add_child(collision)
+	add_child(body)
 
 
 func _build_boards() -> void:

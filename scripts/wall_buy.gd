@@ -4,8 +4,9 @@ extends Node3D
 ## shelf where the weapon and its ammo appear.
 ##
 ## Place it on the wall surface with local +Z pointing into the room. The first purchase gives
-## the weapon and `ammo_count` ammo items. While that weapon still exists, the button sells
-## ammo instead (for `ammo_price`, half the weapon price when left at 0).
+## the weapon and `ammo_count` ammo items. While you still own that weapon, the button sells
+## ammo instead (for `ammo_price`, half the weapon price when left at 0). Buying a weapon when
+## you already carry the most you can swaps out the one in your hand (ZombiesMode.give_weapon).
 
 @export var title := "Weapon"
 @export_file("*.tscn") var weapon_scene := "res://scenes/items/pistol.tscn"
@@ -34,8 +35,14 @@ func reset() -> void:
 	_update_label()
 
 
+## The owned guns changed (one may have been swapped out).
+func refresh() -> void:
+	_update_label()
+
+
 func _owns_weapon() -> bool:
-	return is_instance_valid(_weapon) and not _weapon.is_queued_for_deletion()
+	var mode := _find_mode()
+	return mode != null and mode.owns(_weapon)
 
 
 func _on_pressed() -> void:
@@ -51,19 +58,19 @@ func _on_pressed() -> void:
 		var where := global_transform * LevelBuilder.long_gun(Vector3(0, 1.05, 0.12))
 		if not long_gun:
 			where = global_transform * LevelBuilder.on_side(Vector3(0, 1.02, 0.14))
-		_weapon = _spawn(mode, weapon_scene, where)
+		_weapon = _instantiate(weapon_scene)
+		mode.give_weapon(_weapon, where)
 	for i in ammo_count:
-		_spawn(mode, ammo_scene, global_transform * LevelBuilder.on_side(Vector3(-0.35 + i * 0.12, 1.02, 0.1)))
+		mode.add_item(_instantiate(ammo_scene), global_transform * LevelBuilder.on_side(Vector3(-0.35 + i * 0.12, 1.02, 0.1)))
 	Sfx.play_at(self, Sfx.ding(), -4.0)
 	_update_label()
 
 
-func _spawn(mode: ZombiesMode, path: String, where: Transform3D) -> Grabbable:
+func _instantiate(path: String) -> Grabbable:
 	var item := (load(path) as PackedScene).instantiate() as Grabbable
 	# Wall guns come ready to fire, like the ones you start with.
 	if "start_chambered" in item:
 		item.set("start_chambered", true)
-	mode.add_item(item, where)
 	return item
 
 
